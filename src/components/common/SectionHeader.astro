@@ -2,16 +2,26 @@
 interface Props {
   title: string;
   eyebrow?: string;
+  /** Section number shown before the eyebrow, e.g. "03" */
+  index?: string;
+  description?: string;
+  /** Draw the black top rule. Sections with a sticky left column put the
+      rule on their grid wrapper instead, so it spans both columns. */
+  rule?: boolean;
+  class?: string;
 }
 
-const { title, eyebrow } = Astro.props;
+const { title, eyebrow, index, description, rule = true, class: className } = Astro.props;
 ---
 
-<div class="mb-10">
-  {eyebrow && (
-    <p class="text-[13px] font-[590] text-[#c96442] uppercase tracking-[0.15em] mb-3">{eyebrow}</p>
+<!-- Every section opens the same way: rule → label → title, all on the
+     container's left edge, so headings line up from section to section. -->
+<header class:list={[rule && 'border-t border-fg pt-4', className]}>
+  <p class="flex items-baseline gap-3 text-[14px] font-[510] leading-[1.5] text-fg-3">
+    {index && <span class="font-mono text-[13px] text-primary">{index}</span>}{eyebrow}
+  </p>
+  <h2 class="mt-6 text-[44px] md:text-[56px] font-[600] text-fg leading-[1.05] tracking-display">{title}</h2>
+  {description && (
+    <p class="mt-5 text-[17px] leading-[1.65] text-fg-3 max-w-[30em]">{description}</p>
   )}
-  <div class="flex items-end justify-between gap-6 pb-5 border-b border-[#e8e6dc]">
-    <h2 class="text-[48px] md:text-[56px] font-[600] text-[#141413] leading-[1] tracking-display">{title}</h2>
-  </div>
-</div>
+</header>

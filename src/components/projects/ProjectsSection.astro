@@ -16,47 +16,42 @@ const personalProjectSlugs = new Set(['pickup', 'mish', 'findtoilets', 'mino', '
 const companyProjects = appProjects.filter((p) => !personalProjectSlugs.has(p.slug));
 const personalProjects = appProjects.filter((p) => personalProjectSlugs.has(p.slug));
 const showSystemProjects = false;
+
+// Card numbers run continuously across both groups (01, 02, …)
+const groups = [
+  { id: 'projects-commercial', label: text.commercial, projects: companyProjects, offset: 0 },
+  { id: 'projects-personal', label: text.personal, projects: personalProjects, offset: companyProjects.length },
+];
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<section id="projects" class="projects py-24 bg-[#faf9f5]">
-  <div class="w-full max-w-[1400px] mx-auto px-5">
-    <SectionHeader title={text.title} eyebrow={text.eyebrow} />
+<section id="projects" class="projects py-24 lg:py-32 bg-bg">
+  <div class="w-full max-w-[1400px] mx-auto px-5 md:px-6">
+    <SectionHeader index="03" title={text.title} eyebrow={text.eyebrow} class="mb-12 md:mb-16" />
 
-    <!-- 商業專案 -->
-    <div id="projects-commercial">
-      <h3 class="text-[13px] font-[590] text-[#87867f] uppercase tracking-[0.15em] mb-6 flex items-center gap-3">
-        <div class="w-5 h-px bg-[#c96442]"></div>
-        {text.commercial}
-      </h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-        {companyProjects.map((project) => (
-          <ProjectCard project={project} lang={lang} />
-        ))}
+    {groups.map((group) => (
+      <div id={group.id} class="mb-8 last:mb-0">
+        <!-- 分組標籤：細線 + 名稱 + 數量 -->
+        <div class="flex items-baseline gap-3 border-t border-line pt-3 mb-8">
+          <h3 class="text-[16px] font-[600] text-fg leading-[1.5]">{group.label}</h3>
+          <span class="font-mono text-[13px] text-fg-4">{pad(group.projects.length)}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6">
+          {group.projects.map((project, i) => (
+            <ProjectCard project={project} lang={lang} index={pad(group.offset + i + 1)} />
+          ))}
+        </div>
       </div>
-    </div>
-
-    <!-- 自主學習 -->
-    <div id="projects-personal">
-      <h3 class="text-[13px] font-[590] text-[#87867f] uppercase tracking-[0.15em] mb-6 flex items-center gap-3">
-        <div class="w-5 h-px bg-[#c96442]"></div>
-        {text.personal}
-      </h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {personalProjects.map((project) => (
-          <ProjectCard project={project} lang={lang} />
-        ))}
-      </div>
-    </div>
+    ))}
   </div>
 
+  <!-- 其他系統專案：暫時隱藏，之後若要補，建議改成輕量案例卡，不套 App 詳情頁模板。 -->
   {showSystemProjects && (
-    <!-- 其他系統專案：暫時隱藏，之後若要補，建議改成輕量案例卡，不套 App 詳情頁模板。 -->
-    <div id="projects-system" class="w-full max-w-[1400px] mx-auto px-5 mt-20">
-      <h3 class="text-[13px] font-[590] text-[#87867f] uppercase tracking-[0.15em] mb-6 flex items-center gap-3">
-        <div class="w-5 h-px bg-[#c96442]"></div>
-        {text.system}
-      </h3>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div id="projects-system" class="w-full max-w-[1400px] mx-auto px-5 md:px-6 mt-20">
+      <div class="flex items-baseline gap-3 border-t border-line pt-3 mb-8">
+        <h3 class="text-[16px] font-[600] text-fg leading-[1.5]">{text.system}</h3>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6">
         {systemProjects.map((project) => (
           <ProjectCard project={project} icon={systemProjectIcons[project.slug]} lang={lang} />
         ))}

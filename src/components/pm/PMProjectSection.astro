@@ -1,4 +1,5 @@
 ---
+import SectionHeader from '../common/SectionHeader.astro';
 import { getPMProjects, getPMSupportProjects } from '../../data/pmProjects';
 import { ui, type Language } from '../../i18n';
 
@@ -12,55 +13,48 @@ const pmProjects = getPMProjects(lang);
 const pmSupportProjects = getPMSupportProjects(lang);
 ---
 
-<section id="pm-projects" class="pm-projects py-24 bg-[#faf9f5] border-y border-[#f0eee6]">
-  <div class="w-full max-w-[1400px] mx-auto px-5">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-      <div class="lg:col-span-4 lg:sticky lg:top-32 lg:self-start">
-        <p class="text-[13px] font-[590] text-[#c96442] uppercase tracking-[0.15em] mb-3">{text.eyebrow}</p>
-        <h2 class="text-[48px] md:text-[56px] font-[600] text-[#141413] leading-[1] tracking-display mb-5">{text.title}</h2>
-        <p class="text-[#5e5d59] leading-[1.6] text-[17px]">
-          {text.description}
-        </p>
+<section id="pm-projects" class="pm-projects py-24 bg-bg">
+  <div class="w-full max-w-[1400px] mx-auto px-5 md:px-6">
+    <div class="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-fg pt-4">
+      <div class="col-span-12 lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+        <SectionHeader index="04" title={text.title} eyebrow={text.eyebrow} description={text.description} rule={false} />
       </div>
 
-      <div class="lg:col-span-8">
-        <div class="mb-7 pb-5 border-b border-[#e8e6dc]">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-5 h-px bg-[#c96442]"></div>
-            <span class="text-[13px] font-[590] text-[#87867f] uppercase tracking-[0.15em]">{text.currentScope}</span>
-          </div>
-          <p class="text-[18px] leading-[1.65] text-[#3d3d3a] max-w-[760px]">
+      <div class="col-span-12 lg:col-span-8">
+        <div class="mb-8">
+          <p class="text-[14px] font-[510] text-fg-3 mb-3">{text.currentScope}</p>
+          <p class="text-[18px] leading-[1.65] text-fg-2 max-w-[760px]">
             {text.currentScopeDescription}
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
           {pmProjects.map((project) => (
-            <article class="bg-[#faf9f5] p-6 border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20,20,19,0.04)] transition-all duration-200 hover:shadow-[0_0_0_1px_#d1cfc5,0_4px_24px_rgba(20,20,19,0.05)] scroll-fade-in">
+            <article class="surface-card p-6 md:p-7 flex flex-col scroll-fade-in">
               <div class="mb-5">
-                <div class="flex items-center gap-2.5 mb-2">
-                  <span class="text-[10px] font-[590] text-[#c96442] uppercase tracking-[0.12em]">{project.type}</span>
-                  <div class="h-px w-6 bg-black/[0.1]"></div>
-                  <span class="text-[10px] text-[#87867f] font-[510]">{project.role}</span>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] mb-2">
+                  <span class="font-[590] text-primary">{project.type}</span>
+                  <span class="text-fg-5">·</span>
+                  <span class="text-fg-3">{project.role}</span>
                 </div>
-                <h3 class="text-[25px] font-[600] text-[#141413] tracking-[-0.02em] leading-[1.25]">{project.title}</h3>
+                <h3 class="text-[22px] md:text-[24px] font-[600] text-fg tracking-[-0.02em] leading-[1.25]">{project.title}</h3>
               </div>
 
-              <p class="text-[#5e5d59] leading-[1.6] text-[16px] mb-5">{project.description}</p>
+              <p class="text-fg-3 leading-[1.6] text-[16px] mb-5">{project.description}</p>
 
               <ul class="space-y-2 mb-5">
                 {project.responsibilities.map((item) => (
-                  <li class="text-[#5e5d59] leading-[1.55] pl-5 relative before:content-['▸'] before:absolute before:left-0 before:text-[#c96442] before:font-bold text-[15px]">
+                  <li class="text-fg-3 leading-[1.6] text-[15px] pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.72em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-fg-5">
                     {item}
                   </li>
                 ))}
               </ul>
 
-              <div class="pt-4 border-t border-[#f0eee6]">
-                <p class="text-[10px] font-[590] text-[#87867f] uppercase tracking-[0.12em] mb-2">{text.outputs}</p>
+              <div class="mt-auto pt-4 border-t border-line">
+                <p class="text-[13px] text-fg-4 mb-2">{text.outputs}</p>
                 <div class="flex flex-wrap gap-1.5">
                   {project.outputs.map((output) => (
-                    <span class="text-[13px] font-[510] text-[#5e5d59] border border-[#e8e6dc] bg-[#faf9f5] px-2.5 py-1 rounded-none">
+                    <span class="text-[13px] font-[510] text-fg-2 bg-fill px-2.5 py-1 rounded-full leading-[1.4]">
                       {output}
                     </span>
                   ))}
@@ -70,12 +64,12 @@ const pmSupportProjects = getPMSupportProjects(lang);
           ))}
         </div>
 
-        <div class="mt-6 pt-5 border-t border-[#e8e6dc]">
-          <div class="bg-[#faf9f5] border border-[#e8e6dc] p-5 shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+        <div class="mt-3 md:mt-6">
+          <div class="surface-card p-6 md:p-7">
             <div>
-              <h3 class="text-[21px] font-[600] text-[#141413] tracking-[-0.01em] mb-1">{text.supportTitle}</h3>
+              <h3 class="text-[20px] font-[600] text-fg tracking-[-0.01em] mb-2">{text.supportTitle}</h3>
               {pmSupportProjects.map((item) => (
-                <p class="text-[#5e5d59] leading-[1.6] text-[16px]">{item}</p>
+                <p class="text-fg-3 leading-[1.6] text-[16px]">{item}</p>
               ))}
             </div>
           </div>

@@ -50,7 +50,7 @@ allSections.sort((a, b) => a.order - b.order);
 <BaseLayout title={`${project.title} - Kenny Yu`} description={project.description} lang={lang}>
   <Navbar showBackButton={true} lang={lang} />
 
-  <main class="project-details pt-[100px] pb-[60px] bg-[#faf9f5] min-h-screen">
+  <main class="project-details pt-[100px] pb-[60px] bg-bg min-h-screen">
     <div class="container max-w-[1400px] mx-auto px-5">
 
       <!-- Header -->
@@ -59,8 +59,8 @@ allSections.sort((a, b) => a.order - b.order);
         <div class="flex items-center justify-between mb-5">
           <!-- 分類 eyebrow -->
           <div class="flex items-center gap-3">
-            <div class="w-6 h-px bg-[#c96442]"></div>
-            <span class="text-[13px] font-[590] text-[#c96442] uppercase tracking-[0.15em]">
+            <div class="w-6 h-px bg-primary"></div>
+            <span class="text-[13px] font-[590] text-primary uppercase tracking-[0.15em]">
               {project.techStack[0]}
             </span>
           </div>
@@ -68,7 +68,7 @@ allSections.sort((a, b) => a.order - b.order);
           <div class="flex items-center gap-2">
             {project.links.appstore && (
               <a href={project.links.appstore} target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[#e8e6dc] bg-[#faf9f5] text-[#141413] text-[14px] font-[590] tracking-[-0.01em] hover:border-[#c96442]/40 hover:bg-[#faebe0] hover:text-[#b5623d] transition-all duration-200 no-underline">
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-line bg-bg text-fg text-[14px] font-[590] tracking-[-0.01em] hover:border-primary/40 hover:bg-primary-tint hover:text-primary-strong transition-all duration-200 no-underline">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 384 512" fill="currentColor">
                   <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
                 </svg>
@@ -77,7 +77,7 @@ allSections.sort((a, b) => a.order - b.order);
             )}
             {project.links.googleplay && (
               <a href={project.links.googleplay} target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[#e8e6dc] bg-[#faf9f5] text-[#141413] text-[14px] font-[590] tracking-[-0.01em] hover:border-[#c96442]/40 hover:bg-[#faebe0] hover:text-[#b5623d] transition-all duration-200 no-underline">
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-line bg-bg text-fg text-[14px] font-[590] tracking-[-0.01em] hover:border-primary/40 hover:bg-primary-tint hover:text-primary-strong transition-all duration-200 no-underline">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 512 512" fill="currentColor">
                   <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/>
                 </svg>
@@ -86,27 +86,27 @@ allSections.sort((a, b) => a.order - b.order);
             )}
           </div>
         </div>
-        <h1 class="section-title text-[56px] md:text-[64px] font-[600] text-[#141413] mb-2 tracking-display-lg leading-[1]">
+        <h1 class="section-title text-[56px] md:text-[64px] font-[600] text-fg mb-2 tracking-display-lg leading-[1]">
           {project.title}
         </h1>
         {project.subtitle && (
-          <p class="text-[22px] text-[#5e5d59] font-[510] mb-5 tracking-[-0.01em]">{project.subtitle}</p>
+          <p class="text-[22px] text-fg-3 font-[510] mb-5 tracking-[-0.01em]">{project.subtitle}</p>
         )}
         {projectMetrics.length > 0 && (
-          <div class="grid grid-cols-3 max-w-[560px] border-y border-[#e8e6dc] mb-5 py-3">
+          <div class="grid grid-cols-3 max-w-[560px] border-y border-line mb-5 py-3">
             {projectMetrics.map((metric, index) => (
-              <div class:list={["min-w-0", index > 0 && "border-l border-[#e8e6dc] pl-4", index < projectMetrics.length - 1 && "pr-4"]}>
-                <div class="text-[24px] md:text-[28px] font-[600] text-[#141413] tracking-[-0.03em] whitespace-nowrap">{metric.value}</div>
-                <div class="text-[10px] md:text-[11px] font-[590] text-[#87867f] uppercase tracking-[0.1em] mt-1 truncate">{metric.label}</div>
+              <div class:list={["min-w-0", index > 0 && "border-l border-line pl-4", index < projectMetrics.length - 1 && "pr-4"]}>
+                <div class="text-[24px] md:text-[28px] font-[600] text-fg tracking-[-0.03em] whitespace-nowrap">{metric.value}</div>
+                <div class="text-[10px] md:text-[11px] font-[590] text-fg-4 uppercase tracking-[0.1em] mt-1 truncate">{metric.label}</div>
               </div>
             ))}
           </div>
         )}
         <!-- Tech tags row -->
         <div class="flex flex-wrap items-center gap-1.5 mt-4">
-          <span class="text-[13px] font-[590] text-[#87867f] uppercase tracking-[0.12em] mr-2">{text.techStack}</span>
+          <span class="text-[13px] font-[590] text-fg-4 uppercase tracking-[0.12em] mr-2">{text.techStack}</span>
           {project.techStack.map((tech) => (
-            <span class="text-[14px] font-[510] text-[#5e5d59] border border-[#e8e6dc] bg-[#faf9f5] px-2.5 py-1 rounded-none">
+            <span class="text-[14px] font-[510] text-fg-3 border border-line bg-bg px-2.5 py-1 rounded-none">
               {tech}
             </span>
           ))}
@@ -114,15 +114,15 @@ allSections.sort((a, b) => a.order - b.order);
       </div>
 
       <!-- Main Content -->
-      <div class="project-content grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10 items-start bg-[#faf9f5] p-10 rounded-none border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20, 20, 19,0.04)] relative z-[1]">
+      <div class="project-content grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10 items-start bg-bg p-10 rounded-none border border-line shadow-[0_1px_2px_rgba(20, 20, 19,0.04)] relative z-[1]">
         <!-- Image -->
         <div class="project-image-section">
-          <div class="aspect-[4/3] bg-[#f3f4f5] rounded-none border border-[#f0eee6] overflow-hidden">
+          <div class="aspect-[4/3] bg-surface rounded-none border border-line-soft overflow-hidden">
             {project.detailImage ? (
               <img src={project.detailImage} alt={project.title} class="w-full h-full object-cover" />
             ) : (
               <div class="w-full h-full flex items-center justify-center">
-                <span class="text-[#b0aea5] text-[19px] font-[510] tracking-wider">{text.noImage}</span>
+                <span class="text-fg-5 text-[19px] font-[510] tracking-wider">{text.noImage}</span>
               </div>
             )}
           </div>
@@ -130,17 +130,17 @@ allSections.sort((a, b) => a.order - b.order);
 
         <!-- Info -->
         <div class="project-info text-left">
-          <p class="project-description text-[19px] leading-[1.7] text-[#5e5d59] mb-8 font-normal">
+          <p class="project-description text-[19px] leading-[1.7] text-fg-3 mb-8 font-normal">
             {project.description}
           </p>
 
           {project.background && (
             <div class="project-background">
               <div class="flex items-center gap-2.5 mb-3">
-                <i class="fas fa-info-circle text-[#c96442] text-[15px]"></i>
-                <h3 class="text-[13px] font-[590] text-[#87867f] uppercase tracking-[0.15em]">{text.background}</h3>
+                <i class="fas fa-info-circle text-primary text-[15px]"></i>
+                <h3 class="text-[13px] font-[590] text-fg-4 uppercase tracking-[0.15em]">{text.background}</h3>
               </div>
-              <div class="background-content text-[#5e5d59] leading-[1.7] text-[17px] pl-6" set:html={project.background} />
+              <div class="background-content text-fg-3 leading-[1.7] text-[17px] pl-6" set:html={project.background} />
             </div>
           )}
         </div>
@@ -152,22 +152,22 @@ allSections.sort((a, b) => a.order - b.order);
 
         if (section.type === 'process') return (
           <div class="process-section mb-10">
-            <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-[#e8e6dc]">
-              <span class="text-[13px] font-[590] text-[#c96442] uppercase tracking-[0.15em]">{num}</span>
-              <h2 class="text-[36px] font-[600] text-[#141413] tracking-[-0.02em]">{text.process}</h2>
+            <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-line">
+              <span class="text-[13px] font-[590] text-primary uppercase tracking-[0.15em]">{num}</span>
+              <h2 class="text-[36px] font-[600] text-fg tracking-[-0.02em]">{text.process}</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               {project.process.design.length > 0 && (
-                <div class="process-card bg-[#faf9f5] p-8 rounded-none border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20, 20, 19,0.04)]">
+                <div class="process-card bg-bg p-8 rounded-none border border-line shadow-[0_1px_2px_rgba(20, 20, 19,0.04)]">
                   <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
-                    <h4 class="text-[25px] font-[600] text-[#141413] flex items-center gap-3 tracking-[-0.02em]">
-                      <span class="w-8 h-8 rounded-none bg-[#f3f4f5] flex items-center justify-center">
-                        <i class="fab fa-figma text-[#c96442] text-[15px]"></i>
+                    <h4 class="text-[25px] font-[600] text-fg flex items-center gap-3 tracking-[-0.02em]">
+                      <span class="w-8 h-8 rounded-none bg-surface flex items-center justify-center">
+                        <i class="fab fa-figma text-primary text-[15px]"></i>
                       </span>
                       {text.designProcess}
                     </h4>
                     {project.links.figma && (
-                      <a href={project.links.figma} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 border border-[#e8e6dc] text-[#5e5d59] px-2.5 py-1 rounded-md text-[14px] font-[510] transition-all duration-200 whitespace-nowrap hover:border-[#c96442]/40 hover:text-[#c96442] hover:bg-[#faebe0] no-underline">
+                      <a href={project.links.figma} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 border border-line text-fg-3 px-2.5 py-1 rounded-md text-[14px] font-[510] transition-all duration-200 whitespace-nowrap hover:border-primary/40 hover:text-primary hover:bg-primary-tint no-underline">
                         <i class="fab fa-figma text-[13px]"></i>
                         <span>Figma</span>
                       </a>
@@ -175,7 +175,7 @@ allSections.sort((a, b) => a.order - b.order);
                   </div>
 
                   {project.process.designImage && (
-                    <div class="mb-6 rounded-none overflow-hidden border border-[#f0eee6]">
+                    <div class="mb-6 rounded-none overflow-hidden border border-line-soft">
                       <img
                         src={project.process.designImage}
                         alt="Design Process"
@@ -187,8 +187,8 @@ allSections.sort((a, b) => a.order - b.order);
                   <div class="space-y-3">
                     {project.process.design.map((step) => (
                       <div class="flex gap-3">
-                        <div class="w-1 h-1 rounded-full bg-[#c96442] mt-2.5 flex-shrink-0"></div>
-                        <p class="text-[#5e5d59] leading-[1.65] text-[17px]" set:html={step} />
+                        <div class="w-1 h-1 rounded-full bg-primary mt-2.5 flex-shrink-0"></div>
+                        <p class="text-fg-3 leading-[1.65] text-[17px]" set:html={step} />
                       </div>
                     ))}
                   </div>
@@ -196,16 +196,16 @@ allSections.sort((a, b) => a.order - b.order);
               )}
 
               {project.process.development.length > 0 && (
-                <div class="process-card bg-[#faf9f5] p-8 rounded-none border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20, 20, 19,0.04)]">
-                  <h4 class="text-[25px] font-[600] text-[#141413] mb-6 flex items-center gap-3 tracking-[-0.02em]">
-                    <span class="w-8 h-8 rounded-none bg-[#f3f4f5] flex items-center justify-center">
-                      <i class="fas fa-code text-[#c96442] text-[15px]"></i>
+                <div class="process-card bg-bg p-8 rounded-none border border-line shadow-[0_1px_2px_rgba(20, 20, 19,0.04)]">
+                  <h4 class="text-[25px] font-[600] text-fg mb-6 flex items-center gap-3 tracking-[-0.02em]">
+                    <span class="w-8 h-8 rounded-none bg-surface flex items-center justify-center">
+                      <i class="fas fa-code text-primary text-[15px]"></i>
                     </span>
                     {text.developmentProcess}
                   </h4>
 
                   {project.process.developmentImage && (
-                    <div class="mb-6 rounded-none overflow-hidden border border-[#f0eee6]">
+                    <div class="mb-6 rounded-none overflow-hidden border border-line-soft">
                       <img
                         src={project.process.developmentImage}
                         alt="Development Architecture"
@@ -217,8 +217,8 @@ allSections.sort((a, b) => a.order - b.order);
                   <div class="space-y-3">
                     {project.process.development.map((step) => (
                       <div class="flex gap-3">
-                        <div class="w-1 h-1 rounded-full bg-[#c96442] mt-2.5 flex-shrink-0"></div>
-                        <p class="text-[#5e5d59] leading-[1.65] text-[17px]" set:html={step} />
+                        <div class="w-1 h-1 rounded-full bg-primary mt-2.5 flex-shrink-0"></div>
+                        <p class="text-fg-3 leading-[1.65] text-[17px]" set:html={step} />
                       </div>
                     ))}
                   </div>
@@ -230,30 +230,30 @@ allSections.sort((a, b) => a.order - b.order);
 
         if (section.type === 'challenges') return (
           <div class="challenges-section mb-10">
-            <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-[#e8e6dc]">
-              <span class="text-[13px] font-[590] text-[#c96442] uppercase tracking-[0.15em]">{num}</span>
-              <h2 class="text-[36px] font-[600] text-[#141413] tracking-[-0.02em]">{text.challenges}</h2>
+            <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-line">
+              <span class="text-[13px] font-[590] text-primary uppercase tracking-[0.15em]">{num}</span>
+              <h2 class="text-[36px] font-[600] text-fg tracking-[-0.02em]">{text.challenges}</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               {project.challenges.map((challenge) => (
-                <div class="challenge-card bg-[#faf9f5] p-7 rounded-none border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20, 20, 19,0.04)]">
-                  <h4 class="text-[25px] font-[600] text-[#141413] mb-5 tracking-[-0.02em]">{challenge.title}</h4>
+                <div class="challenge-card bg-bg p-7 rounded-none border border-line shadow-[0_1px_2px_rgba(20, 20, 19,0.04)]">
+                  <h4 class="text-[25px] font-[600] text-fg mb-5 tracking-[-0.02em]">{challenge.title}</h4>
                   <div class="space-y-4">
                     <div>
-                      <span class="text-[10px] font-[590] text-[#c96442] uppercase tracking-[0.12em]">{text.situation}</span>
-                      <p class="text-[#5e5d59] mt-1 leading-[1.65] text-[16px]" set:html={challenge.situation} />
+                      <span class="text-[10px] font-[590] text-primary uppercase tracking-[0.12em]">{text.situation}</span>
+                      <p class="text-fg-3 mt-1 leading-[1.65] text-[16px]" set:html={challenge.situation} />
                     </div>
-                    <div class="pt-3 border-t border-[#f0eee6]">
-                      <span class="text-[10px] font-[590] text-[#87867f] uppercase tracking-[0.12em]">{text.difficulty}</span>
-                      <p class="text-[#5e5d59] mt-1 leading-[1.65] text-[16px]" set:html={challenge.difficulty} />
+                    <div class="pt-3 border-t border-line-soft">
+                      <span class="text-[10px] font-[590] text-fg-4 uppercase tracking-[0.12em]">{text.difficulty}</span>
+                      <p class="text-fg-3 mt-1 leading-[1.65] text-[16px]" set:html={challenge.difficulty} />
                     </div>
-                    <div class="pt-3 border-t border-[#f0eee6]">
-                      <span class="text-[10px] font-[590] text-[#87867f] uppercase tracking-[0.12em]">{text.solution}</span>
-                      <p class="text-[#5e5d59] mt-1 leading-[1.65] text-[16px]" set:html={challenge.solution} />
+                    <div class="pt-3 border-t border-line-soft">
+                      <span class="text-[10px] font-[590] text-fg-4 uppercase tracking-[0.12em]">{text.solution}</span>
+                      <p class="text-fg-3 mt-1 leading-[1.65] text-[16px]" set:html={challenge.solution} />
                     </div>
-                    <div class="pt-3 border-t border-[#f0eee6]">
-                      <span class="text-[10px] font-[590] text-[#87867f] uppercase tracking-[0.12em]">{text.result}</span>
-                      <p class="text-[#5e5d59] mt-1 leading-[1.65] text-[16px]" set:html={challenge.result} />
+                    <div class="pt-3 border-t border-line-soft">
+                      <span class="text-[10px] font-[590] text-fg-4 uppercase tracking-[0.12em]">{text.result}</span>
+                      <p class="text-fg-3 mt-1 leading-[1.65] text-[16px]" set:html={challenge.result} />
                     </div>
                   </div>
                 </div>
@@ -264,15 +264,15 @@ allSections.sort((a, b) => a.order - b.order);
 
         if (section.type === 'highlights') return (
           <div class="highlights-section mb-10">
-            <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-[#e8e6dc]">
-              <span class="text-[13px] font-[590] text-[#c96442] uppercase tracking-[0.15em]">{num}</span>
-              <h2 class="text-[36px] font-[600] text-[#141413] tracking-[-0.02em]">{text.highlights}</h2>
+            <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-line">
+              <span class="text-[13px] font-[590] text-primary uppercase tracking-[0.15em]">{num}</span>
+              <h2 class="text-[36px] font-[600] text-fg tracking-[-0.02em]">{text.highlights}</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {project.highlights.map((highlight) => (
-                <div class="highlight-card bg-[#faf9f5] p-6 rounded-none border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20, 20, 19,0.04)] transition-all duration-200 hover:shadow-[0_0_0_1px_#d1cfc5,0_4px_24px_rgba(20,20,19,0.05)]">
+                <div class="highlight-card bg-bg p-6 rounded-none border border-line shadow-[0_1px_2px_rgba(20, 20, 19,0.04)] transition-all duration-200 hover:shadow-[0_0_0_1px_var(--c-line-strong),0_4px_24px_rgba(20,20,19,0.05)]">
                   {highlight.media && (
-                    <div class="highlight-media mb-4 rounded-none overflow-hidden bg-[#f3f4f5]">
+                    <div class="highlight-media mb-4 rounded-none overflow-hidden bg-surface">
                       {highlight.mediaType === 'video' ? (
                         <video src={highlight.media} autoplay muted loop playsinline class="w-full h-auto" preload="metadata">
                           {text.videoUnsupported}
@@ -282,8 +282,8 @@ allSections.sort((a, b) => a.order - b.order);
                       )}
                     </div>
                   )}
-                  <h4 class="text-[22px] font-[600] text-[#141413] mb-2 tracking-[-0.02em]">{highlight.title}</h4>
-                  <p class="text-[#5e5d59] leading-[1.6] text-[16px]" set:html={highlight.description} />
+                  <h4 class="text-[22px] font-[600] text-fg mb-2 tracking-[-0.02em]">{highlight.title}</h4>
+                  <p class="text-fg-3 leading-[1.6] text-[16px]" set:html={highlight.description} />
                 </div>
               ))}
             </div>
@@ -292,16 +292,16 @@ allSections.sort((a, b) => a.order - b.order);
 
         if (section.type === 'reflection') return (
           <div class="reflection-section mb-10">
-            <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-[#e8e6dc]">
-              <span class="text-[13px] font-[590] text-[#c96442] uppercase tracking-[0.15em]">{num}</span>
-              <h2 class="text-[36px] font-[600] text-[#141413] tracking-[-0.02em]">{text.reflection}</h2>
+            <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-line">
+              <span class="text-[13px] font-[590] text-primary uppercase tracking-[0.15em]">{num}</span>
+              <h2 class="text-[36px] font-[600] text-fg tracking-[-0.02em]">{text.reflection}</h2>
             </div>
-            <div class="bg-[#faf9f5] p-8 rounded-none border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20, 20, 19,0.04)]">
+            <div class="bg-bg p-8 rounded-none border border-line shadow-[0_1px_2px_rgba(20, 20, 19,0.04)]">
               <ul class="space-y-4">
                 {project.reflection.map((item) => (
-                  <li class="text-[#5e5d59] flex items-start gap-4">
-                    <span class="w-5 h-5 rounded-full bg-[#faebe0] border border-[#c96442]/25 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <i class="fas fa-check text-[9px] text-[#c96442]"></i>
+                  <li class="text-fg-3 flex items-start gap-4">
+                    <span class="w-5 h-5 rounded-full bg-primary-tint border border-primary/25 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <i class="fas fa-check text-[9px] text-primary"></i>
                     </span>
                     <span class="leading-[1.65] text-[17px]" set:html={item} />
                   </li>
@@ -317,21 +317,21 @@ allSections.sort((a, b) => a.order - b.order);
           if (cs.style === 'cards') {
             return (
               <div class="custom-section mb-10">
-                <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-[#e8e6dc]">
-                  <span class="text-[13px] font-[590] text-[#c96442] uppercase tracking-[0.15em]">{num}</span>
-                  <h2 class="text-[36px] font-[600] text-[#141413] tracking-[-0.02em]">{cs.title}</h2>
+                <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-line">
+                  <span class="text-[13px] font-[590] text-primary uppercase tracking-[0.15em]">{num}</span>
+                  <h2 class="text-[36px] font-[600] text-fg tracking-[-0.02em]">{cs.title}</h2>
                 </div>
                 <div class="review-scroll flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory -mx-5 px-5">
                   {cs.items.map((item) => (
-                    <div class="review-card flex-shrink-0 w-[300px] bg-[#f5f4ed] p-6 rounded-none border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20, 20, 19,0.04)] snap-start">
+                    <div class="review-card flex-shrink-0 w-[300px] bg-bg p-6 rounded-none border border-line shadow-[0_1px_2px_rgba(20, 20, 19,0.04)] snap-start">
                       <div class="flex items-center gap-1 mb-3">
                         {[1,2,3,4,5].map(() => (
-                          <svg class="w-3.5 h-3.5 text-[#c96442]" fill="currentColor" viewBox="0 0 20 20">
+                          <svg class="w-3.5 h-3.5 text-primary" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                           </svg>
                         ))}
                       </div>
-                      <p class="text-[#5e5d59] leading-[1.6] text-[16px]" set:html={item} />
+                      <p class="text-fg-3 leading-[1.6] text-[16px]" set:html={item} />
                     </div>
                   ))}
                 </div>
@@ -341,16 +341,16 @@ allSections.sort((a, b) => a.order - b.order);
 
           return (
             <div class="custom-section mb-10">
-              <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-[#e8e6dc]">
-                <span class="text-[13px] font-[590] text-[#c96442] uppercase tracking-[0.15em]">{num}</span>
-                <h2 class="text-[36px] font-[600] text-[#141413] tracking-[-0.02em]">{cs.title}</h2>
+              <div class="flex items-baseline gap-3 mb-8 pb-4 border-b border-line">
+                <span class="text-[13px] font-[590] text-primary uppercase tracking-[0.15em]">{num}</span>
+                <h2 class="text-[36px] font-[600] text-fg tracking-[-0.02em]">{cs.title}</h2>
               </div>
-              <div class="bg-[#faf9f5] p-8 rounded-none border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20, 20, 19,0.04)]">
+              <div class="bg-bg p-8 rounded-none border border-line shadow-[0_1px_2px_rgba(20, 20, 19,0.04)]">
                 <ul class="space-y-4">
                   {cs.items.map((item) => (
-                    <li class="text-[#5e5d59] flex items-start gap-4">
-                      <span class="w-5 h-5 rounded-full bg-[#faebe0] border border-[#c96442]/25 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <i class={`fas fa-${cs.icon} text-[9px] text-[#c96442]`}></i>
+                    <li class="text-fg-3 flex items-start gap-4">
+                      <span class="w-5 h-5 rounded-full bg-primary-tint border border-primary/25 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class={`fas fa-${cs.icon} text-[9px] text-primary`}></i>
                       </span>
                       <span class="leading-[1.65] text-[17px]" set:html={item} />
                     </li>
@@ -364,17 +364,17 @@ allSections.sort((a, b) => a.order - b.order);
 
       <!-- Links -->
       {(project.links.figma || project.links.github) && (
-        <div class="project-links mt-4 pt-8 border-t border-[#e8e6dc] flex items-center justify-between flex-wrap gap-4">
-          <p class="text-[16px] text-[#87867f] font-[510]">{text.interest}</p>
+        <div class="project-links mt-4 pt-8 border-t border-line flex items-center justify-between flex-wrap gap-4">
+          <p class="text-[16px] text-fg-4 font-[510]">{text.interest}</p>
           <div class="flex gap-2 flex-wrap">
             {project.links.figma && (
-              <a href={project.links.figma} target="_blank" rel="noopener noreferrer" class="border border-[#e8e6dc] text-[#141413] px-4 py-2 rounded-md text-[15px] font-[590] inline-flex items-center gap-2 transition-all duration-200 no-underline hover:border-[#c96442]/40 hover:text-[#c96442] hover:bg-[#faebe0] bg-[#faf9f5]">
+              <a href={project.links.figma} target="_blank" rel="noopener noreferrer" class="border border-line text-fg px-4 py-2 rounded-md text-[15px] font-[590] inline-flex items-center gap-2 transition-all duration-200 no-underline hover:border-primary/40 hover:text-primary hover:bg-primary-tint bg-bg">
                 <i class="fab fa-figma"></i>
                 <span>Figma</span>
               </a>
             )}
             {project.links.github && (
-              <a href={project.links.github} target="_blank" rel="noopener noreferrer" class="border border-[#e8e6dc] text-[#141413] px-4 py-2 rounded-md text-[15px] font-[590] inline-flex items-center gap-2 transition-all duration-200 no-underline hover:border-[#c96442]/40 hover:text-[#c96442] hover:bg-[#faebe0] bg-[#faf9f5]">
+              <a href={project.links.github} target="_blank" rel="noopener noreferrer" class="border border-line text-fg px-4 py-2 rounded-md text-[15px] font-[590] inline-flex items-center gap-2 transition-all duration-200 no-underline hover:border-primary/40 hover:text-primary hover:bg-primary-tint bg-bg">
                 <i class="fab fa-github"></i>
                 <span>GitHub</span>
               </a>
@@ -390,18 +390,18 @@ allSections.sort((a, b) => a.order - b.order);
 </BaseLayout>
 
 <style>
-  /* Highlight 樣式 — terracotta tint */
+  /* Highlight 樣式 — secondary (輔助色) marker */
   .highlight, :global(.highlight) {
     font-weight: 590;
-    background: #faebe0;
-    color: #b5623d;
+    background: var(--c-secondary-tint);
+    color: var(--c-secondary-strong);
     padding: 0.1em 0.35em;
     border-radius: 4px;
   }
 
   :global(.background-content strong),
   :global(.project-description strong) {
-    color: #141413;
+    color: var(--c-fg);
     font-weight: 590;
   }
 

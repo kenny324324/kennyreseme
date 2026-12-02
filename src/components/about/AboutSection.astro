@@ -14,31 +14,30 @@ const paragraphs = getAboutParagraphs(lang);
 const appProjectCount = getAppProjects(lang).length;
 ---
 
-<section id="about" class="about py-24 bg-[#faf9f5]">
-  <div class="w-full max-w-[1400px] mx-auto px-5">
-    <SectionHeader title={text.title} eyebrow={text.eyebrow} />
+<section id="about" class="about py-24 bg-bg">
+  <div class="w-full max-w-[1400px] mx-auto px-5 md:px-6">
+    <SectionHeader index="01" title={text.title} eyebrow={text.eyebrow} class="mb-12 md:mb-16" />
 
-    <div class="about-content grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 items-center">
-      <!-- Personal Intro -->
-      <div class="personal-intro">
+    <!-- 12 欄：介紹 1–8 欄、數字 9–12 欄（和作品卡片第三欄同一條邊） -->
+    <div class="about-content grid grid-cols-12 gap-x-6 gap-y-10">
+      <div class="personal-intro col-span-12 lg:col-span-8">
         {paragraphs.map((paragraph, index) => (
-          <p class={`text-[19px] leading-[1.7] text-[#5e5d59] ${index < paragraphs.length - 1 ? 'mb-5' : 'mb-0'}`}>
+          <p class={`text-[18px] leading-[1.8] text-fg-3 max-w-[40em] ${index < paragraphs.length - 1 ? 'mb-6' : 'mb-0'}`}>
             {paragraph}
           </p>
         ))}
       </div>
 
-      <!-- Stats -->
-      <div class="about-stats grid grid-cols-1 gap-4">
-        <div class="stat-item p-8 bg-[#faf9f5] rounded-none border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20, 20, 19,0.04)] transition-all duration-200 hover:shadow-[0_0_0_1px_#d1cfc5,0_4px_24px_rgba(20,20,19,0.05)]">
-          <div class="stat-number text-[56px] font-[600] text-[#141413] leading-none mb-1 tracking-display" data-stat="projects">{appProjectCount}</div>
-          <div class="stat-label text-[16px] font-[510] text-[#87867f]">{text.appProjects}</div>
+      <dl class="about-stats col-span-12 lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 md:gap-6 content-start">
+        <div class="stat-item surface-card p-6 md:p-7">
+          <dd class="stat-number text-[56px] font-[600] text-fg leading-none tracking-display tabular-nums" data-stat="projects">{appProjectCount}</dd>
+          <dt class="stat-label mt-2 text-[15px] font-[510] text-fg-3">{text.appProjects}</dt>
         </div>
-        <div class="stat-item p-8 bg-[#faf9f5] rounded-none border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20, 20, 19,0.04)] transition-all duration-200 hover:shadow-[0_0_0_1px_#d1cfc5,0_4px_24px_rgba(20,20,19,0.05)]">
-          <div class="stat-number text-[56px] font-[600] text-[#141413] leading-none mb-1 tracking-display">{stats.years}</div>
-          <div class="stat-label text-[16px] font-[510] text-[#87867f]">{text.years}</div>
+        <div class="stat-item surface-card p-6 md:p-7">
+          <dd class="stat-number text-[56px] font-[600] text-fg leading-none tracking-display tabular-nums">{stats.years}</dd>
+          <dt class="stat-label mt-2 text-[15px] font-[510] text-fg-3">{text.years}</dt>
         </div>
-      </div>
+      </dl>
     </div>
   </div>
 </section>

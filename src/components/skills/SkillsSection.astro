@@ -1,4 +1,5 @@
 ---
+import SectionHeader from '../common/SectionHeader.astro';
 import { getSkillCategories } from '../../data/skills';
 import { ui, type Language } from '../../i18n';
 
@@ -11,54 +12,42 @@ const text = ui[lang].skills;
 const skillCategories = getSkillCategories(lang);
 ---
 
-<section id="skills" class="skills py-24 bg-[#faf9f5] relative border-y border-[#f0eee6]">
-  <!-- Background Pattern -->
-  <div class="absolute inset-0 skills-pattern pointer-events-none opacity-60"></div>
-
-  <div class="w-full max-w-[1400px] mx-auto px-5 relative z-10">
-    <div class="flex flex-col md:flex-row justify-between items-start gap-12">
+<section id="skills" class="skills py-24 bg-bg relative">
+  <div class="w-full max-w-[1400px] mx-auto px-5 md:px-6 relative z-10">
+    <div class="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-fg pt-4">
 
       <!-- 左側：Sticky 標題 (1/3) -->
-      <div class="w-full md:w-1/3 md:sticky md:top-32 md:self-start">
-        <p class="text-[13px] font-[590] text-[#c96442] uppercase tracking-[0.15em] mb-3">{text.eyebrow}</p>
-        <h2 class="text-[48px] md:text-[56px] font-[600] text-[#141413] leading-[1] tracking-display mb-5">{text.title}</h2>
-        <p class="text-[#5e5d59] leading-[1.6] text-[17px]">
-          {text.description}
-        </p>
+      <div class="col-span-12 lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+        <SectionHeader index="02" title={text.title} eyebrow={text.eyebrow} description={text.description} rule={false} />
       </div>
 
       <!-- 右側：技能分類 (2/3) -->
-      <div class="w-full md:w-2/3">
+      <div class="col-span-12 lg:col-span-8">
         {skillCategories.map((category, catIndex) => (
           <div class={catIndex < skillCategories.length - 1 ? 'mb-10' : ''}>
-            <h3 class="text-[13px] font-[590] text-[#87867f] uppercase tracking-[0.15em] mb-5 flex items-center gap-3">
-              <div class="w-5 h-px bg-[#c96442]"></div>
-              {category.title}
-            </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <h3 class="text-[14px] font-[510] text-fg-3 mb-4">{category.title}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-6">
               {category.skills.map((skill) => (
-                <div class="skill-card bg-[#faf9f5] p-5 rounded-none border border-[#e8e6dc] shadow-[0_1px_2px_rgba(20, 20, 19,0.03)] flex flex-col min-h-[245px]">
-                  <div class="mb-4">
-                    <div class="w-11 h-11 flex items-center justify-start flex-shrink-0">
-                      {skill.brand ? (
-                        <img
-                          src={`https://cdn.simpleicons.org/${skill.brand}/${skill.iconColor.replace('#', '')}`}
-                          alt={skill.name}
-                          class="w-7 h-7"
-                        />
-                      ) : (
-                        <i class={skill.icon} style={`color: ${skill.iconColor}; font-size: 28px;`}></i>
-                      )}
-                    </div>
+                <div class="surface-card p-6 md:p-7 flex flex-col">
+                  <div class="w-10 h-10 rounded-[12px] bg-fill flex items-center justify-center flex-shrink-0">
+                    {skill.brand ? (
+                      <img
+                        src={`https://cdn.simpleicons.org/${skill.brand}/${skill.iconColor.replace('#', '')}`}
+                        alt={skill.name}
+                        class="w-5 h-5"
+                      />
+                    ) : (
+                      <i class={skill.icon} style={`color: ${skill.iconColor}; font-size: 18px;`}></i>
+                    )}
                   </div>
-                  <h4 class="text-[21px] font-[600] text-[#141413] mb-1 tracking-[-0.01em]">{skill.name}</h4>
-                  <p class="text-[15px] text-[#87867f] leading-[1.5]">{skill.description}</p>
+                  <h4 class="mt-5 text-[20px] font-[600] text-fg tracking-[-0.01em]">{skill.name}</h4>
+                  <p class="mt-2 text-[15px] text-fg-3 leading-[1.65]">{skill.description}</p>
                   {skill.proof && (
-                    <div class="mt-auto pt-4">
-                      <p class="text-[10px] font-[590] text-[#87867f] uppercase tracking-[0.12em] mb-2">{text.proof}</p>
+                    <div class="mt-auto pt-5">
+                      <p class="text-[13px] text-fg-4 mb-2">{text.proof}</p>
                       <div class="flex flex-wrap gap-1.5">
                         {skill.proof.map((item) => (
-                          <span class="text-[12px] font-[510] text-[#5e5d59] border border-[#e8e6dc] bg-[#faf9f5] px-2 py-1 rounded-none leading-none">
+                          <span class="text-[13px] font-[510] text-fg-2 bg-fill px-2.5 py-1 rounded-full leading-[1.4]">
                             {item}
                           </span>
                         ))}

@@ -26,8 +26,8 @@ const alternateLanguages = Object.keys(languages).filter((code) => code !== curr
 <nav class={`language-toggle ${className}`} aria-label={ui[currentLang].language.label}>
   {variant === 'list' ? (
     <div class="language-list-menu w-full">
-      <div class="mb-3 flex items-center gap-2 text-[12px] font-[590] uppercase tracking-[0.14em] text-[#87867f]">
-        <i class="fas fa-globe text-[12px] text-[#c96442]"></i>
+      <div class="mb-3 flex items-center gap-2 text-[12px] font-[590] uppercase tracking-[0.14em] text-fg-4">
+        <i class="fas fa-globe text-[12px] text-primary"></i>
         <span>{menuTitle}</span>
       </div>
       <div class="grid gap-2">
@@ -40,8 +40,8 @@ const alternateLanguages = Object.keys(languages).filter((code) => code !== curr
               data-astro-reload
               class={`flex h-12 items-center justify-between rounded-md border px-4 no-underline transition-all duration-200 ${
                 isActive
-                  ? 'border-[#141413] bg-[#141413] text-[#faf9f5] shadow-[0_1px_2px_rgba(20,20,19,0.12)]'
-                  : 'border-[#e8e6dc] bg-black/[0.03] text-[#30302e] hover:border-[#d1cfc5] hover:bg-[#f0eee6]'
+                  ? 'border-fg bg-fg text-bg shadow-[0_1px_2px_rgba(20,20,19,0.12)]'
+                  : 'border-line bg-fg/[0.03] text-fg-2 hover:border-line-strong hover:bg-surface'
               }`}
               aria-current={isActive ? 'page' : undefined}
             >
@@ -60,20 +60,20 @@ const alternateLanguages = Object.keys(languages).filter((code) => code !== curr
     <div class="language-dropdown relative w-[118px]" data-language-dropdown>
       <button
         type="button"
-        class="language-dropdown-trigger flex h-8 w-full cursor-pointer select-none items-center justify-between rounded-md border border-[#e8e6dc] bg-black/[0.03] px-3 text-[13px] font-[590] leading-none text-[#30302e] transition-all duration-200 hover:border-[#d1cfc5] hover:bg-[#f0eee6]"
+        class="language-dropdown-trigger flex h-8 w-full cursor-pointer select-none items-center justify-between rounded-md border border-line bg-fg/[0.03] px-3 text-[13px] font-[590] leading-none text-fg-2 transition-all duration-200 hover:border-line-strong hover:bg-surface"
         aria-expanded="false"
         data-language-trigger
       >
         <span>{currentLanguageLabel}</span>
         <span class="language-caret" aria-hidden="true"></span>
       </button>
-      <div class="language-dropdown-panel absolute left-0 right-0 z-[1100] overflow-hidden rounded-b-md border border-t-0 border-[#e8e6dc] bg-[#faf9f5] shadow-[0_12px_30px_rgba(20,20,19,0.12)]" aria-hidden="true">
+      <div class="language-dropdown-panel absolute left-0 right-0 z-[1100] overflow-hidden rounded-b-md border border-t-0 border-line bg-bg shadow-[0_12px_30px_rgba(20,20,19,0.12)]" aria-hidden="true">
         {alternateLanguages.map((lang) => {
           return (
             <a
               href={getLocalizedPath(currentPath, lang, base)}
               data-astro-reload
-              class="block h-10 px-3 text-[13px] font-[590] leading-10 text-[#30302e] no-underline transition-colors duration-200 hover:bg-[#f0eee6]"
+              class="block h-10 px-3 text-[13px] font-[590] leading-10 text-fg-2 no-underline transition-colors duration-200 hover:bg-surface"
               data-language-option
               tabindex="-1"
             >
@@ -104,7 +104,7 @@ const alternateLanguages = Object.keys(languages).filter((code) => code !== curr
   .language-dropdown.is-open .language-dropdown-trigger {
     border-bottom-color: transparent;
     border-radius: 6px 6px 0 0;
-    background: var(--color-panel);
+    background: var(--c-bg);
   }
 
   .language-dropdown.is-open .language-dropdown-panel {
@@ -118,8 +118,8 @@ const alternateLanguages = Object.keys(languages).filter((code) => code !== curr
   .language-caret {
     width: 7px;
     height: 7px;
-    border-right: 1.5px solid #87867f;
-    border-bottom: 1.5px solid #87867f;
+    border-right: 1.5px solid var(--c-fg-4);
+    border-bottom: 1.5px solid var(--c-fg-4);
     transform: translateY(-2px) rotate(45deg);
     transition: transform 0.2s ease;
   }

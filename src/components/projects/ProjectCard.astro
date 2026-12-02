@@ -6,90 +6,92 @@ interface Props {
   project: Project;
   icon?: string;
   lang?: Language;
+  /** Running number shown in the card's label row, e.g. "01" */
+  index?: string;
 }
 
-const { project, icon, lang = 'zh-TW' } = Astro.props;
+const { project, icon, lang = 'zh-TW', index } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const projectPath = getProjectPath(project.slug, lang, base);
 const metrics = project.metrics ?? [];
 ---
 
-<div class="project-card group">
-  <!-- 圖片區 -->
-  <a href={projectPath} class="block no-underline">
-    <div class="relative aspect-[4/3] overflow-hidden border border-[#e8e6dc] mb-4 transition-all duration-300 group-hover:shadow-[0_0_0_1px_#d1cfc5,0_4px_24px_rgba(20,20,19,0.05)]">
-      {project.coverImage ? (
-        <img
-          src={project.coverImage}
-          alt={`${project.title}封面`}
-          class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 group-hover:scale-[1.02]"
-        />
-      ) : (
-        <div class="w-full h-full flex items-center justify-center text-6xl text-[#b0aea5] bg-[#f3f4f5]">
-          <i class={icon || 'fas fa-folder'}></i>
-        </div>
-      )}
-      <!-- App Store / Google Play overlay -->
-      {(project.links.appstore || project.links.googleplay) && (
-        <div class="absolute top-3 right-3 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          {project.links.appstore && (
-            <a
-              href={project.links.appstore}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-8 h-8 bg-[#faf9f5]/90 backdrop-blur-sm border border-[#f0eee6] rounded-md flex items-center justify-center text-[#141413] no-underline transition-all duration-200 hover:bg-[#faf9f5] hover:border-[#c96442]/40"
-              title="App Store"
-            >
-              <i class="fab fa-apple text-[15px]"></i>
-            </a>
-          )}
-          {project.links.googleplay && (
-            <a
-              href={project.links.googleplay}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-8 h-8 bg-[#faf9f5]/90 backdrop-blur-sm border border-[#f0eee6] rounded-md flex items-center justify-center text-[#141413] no-underline transition-all duration-200 hover:bg-[#faf9f5] hover:border-[#c96442]/40"
-              title="Google Play"
-            >
-              <i class="fab fa-google-play text-[14px]"></i>
-            </a>
-          )}
-        </div>
-      )}
-    </div>
+<!-- Subgrid: the card's 5 parts (cover / label / title / description / metrics)
+     share row tracks with the other cards in its row, so every part lines up
+     even when one card has metrics or a two-line title. -->
+<article class="project-card group grid grid-rows-subgrid row-span-5">
+  <!-- 圖片區：封面連結與商店按鈕是兄弟元素。<a> 不能包 <a>，
+       否則瀏覽器會把外層連結提前關閉、多拆出元素，打亂 subgrid 的 5 列。 -->
+  <div class="relative mb-5">
+    <a href={projectPath} class="block no-underline">
+      <div class="relative aspect-[4/3] overflow-hidden surface-card">
+        {project.coverImage ? (
+          <img
+            src={project.coverImage}
+            alt={`${project.title}封面`}
+            class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        ) : (
+          <div class="w-full h-full flex items-center justify-center text-6xl text-fg-5">
+            <i class={icon || 'fas fa-folder'}></i>
+          </div>
+        )}
+      </div>
+    </a>
+    <!-- App Store / Google Play overlay -->
+    {(project.links.appstore || project.links.googleplay) && (
+      <div class="absolute top-3 right-3 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        {project.links.appstore && (
+          <a
+            href={project.links.appstore}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-9 h-9 rounded-full bg-bg/90 backdrop-blur-sm border border-line flex items-center justify-center text-fg no-underline transition-colors duration-200 hover:bg-bg hover:border-fg"
+            title="App Store"
+          >
+            <i class="fab fa-apple text-[15px]"></i>
+          </a>
+        )}
+        {project.links.googleplay && (
+          <a
+            href={project.links.googleplay}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-9 h-9 rounded-full bg-bg/90 backdrop-blur-sm border border-line flex items-center justify-center text-fg no-underline transition-colors duration-200 hover:bg-bg hover:border-fg"
+            title="Google Play"
+          >
+            <i class="fab fa-google-play text-[14px]"></i>
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+
+  <!-- 標籤列：編號 + 主要技術 -->
+  <div class="flex items-baseline gap-3 font-mono text-[12px] leading-[1.5] text-fg-4 mb-2">
+    {index && <span class="text-primary">{index}</span>}
+    <span class="truncate">{project.techStack[0]}</span>
+  </div>
+
+  <a href={projectPath} class="no-underline">
+    <h3 class="text-[24px] lg:text-[28px] font-[600] text-fg leading-[1.2] tracking-[-0.02em] transition-colors duration-200 group-hover:text-primary">{project.title}</h3>
   </a>
 
-  <!-- 文字區 -->
-  <div class="flex items-start justify-between gap-3">
-    <div class="flex-1 min-w-0">
-      <div class="flex items-center gap-2.5 mb-2">
-        <span class="text-[10px] font-[590] text-[#c96442] uppercase tracking-[0.12em]">
-          {project.categories[0]}
-        </span>
-        <div class="h-px w-6 bg-black/[0.1] flex-shrink-0"></div>
-        <span class="text-[10px] text-[#87867f] truncate font-[510]">{project.techStack[0]}</span>
-      </div>
-      <!-- 標題可點擊 -->
-      <a href={projectPath} class="no-underline">
-        <h3 class="text-[25px] font-[600] text-[#141413] mb-1 leading-[1.25] tracking-[-0.02em] transition-colors duration-200 group-hover:text-[#c96442]">{project.title}</h3>
-      </a>
-      {metrics.length > 0 && (
-        <div class="grid grid-cols-3 border-y border-[#e8e6dc] my-3 py-2">
-          {metrics.map((metric, index) => (
-            <div class:list={["min-w-0", index > 0 && "border-l border-[#e8e6dc] pl-3", index < metrics.length - 1 && "pr-3"]}>
-              <div class="text-[15px] font-[600] text-[#141413] tracking-[-0.02em] whitespace-nowrap">{metric.value}</div>
-              <div class="text-[9px] font-[510] text-[#87867f] uppercase tracking-[0.08em] mt-0.5 truncate">{metric.label}</div>
-            </div>
-          ))}
-        </div>
-      )}
-      <p class="text-[15px] text-[#87867f] leading-[1.5] line-clamp-2">{project.description}</p>
-    </div>
-    <a
-      href={projectPath}
-      class="flex-shrink-0 w-8 h-8 rounded-md border border-[#e8e6dc] flex items-center justify-center text-[#5e5d59] no-underline transition-all duration-200 hover:bg-[#141413] hover:border-[#141413] hover:text-[#faf9f5] mt-0.5"
-    >
-      <i class="fas fa-arrow-right text-[13px]"></i>
-    </a>
+  <p class="text-[15px] text-fg-3 leading-[1.6] line-clamp-2 mt-3">{project.description}</p>
+
+  <!-- Always rendered so every card fills its 5th row track; its bottom
+       padding is the space between card rows (the parent grid has no row gap,
+       because a row gap would also be inserted between the subgrid rows) -->
+  <div class="pb-14">
+    {metrics.length > 0 && (
+      <dl class="grid grid-cols-3 gap-x-4 border-t border-line mt-4 pt-3">
+        {metrics.map((metric) => (
+          <div class="min-w-0">
+            <dd class="tabular-nums text-[18px] font-[600] text-fg leading-[1.2] tracking-[-0.02em] whitespace-nowrap">{metric.value}</dd>
+            <dt class="text-[13px] text-fg-3 mt-0.5 truncate">{metric.label}</dt>
+          </div>
+        ))}
+      </dl>
+    )}
   </div>
-</div>
+</article>

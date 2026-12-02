@@ -2,6 +2,24 @@
 
 /* ===== Custom Fonts ===== */
 
+/* Goeist Sans / Mono — Latin & digits (variable, wght 100–900, SIL OFL).
+   Rounded take on Geist by Shadcn Labs. CJK falls through to PingFang TC. */
+@font-face {
+  font-family: 'Goeist';
+  src: url('/kennyreseme/fonts/goeist/Goeist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Goeist Mono';
+  src: url('/kennyreseme/fonts/goeist/GoeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* PingFang TC - 中文 body (字重加一級) */
 @font-face {
   font-family: 'PingFang TC';
@@ -36,111 +54,130 @@
 }
 
 /* ===================================================================
-   Custom Tailwind Theme — Anthropic / Claude (Warm Parchment × Terracotta)
-   See DESIGN.md for full rationale.
-   =================================================================== */
-@theme {
-  /* Background surfaces — warm cream canvas */
-  --color-bg: #f5f4ed;            /* Parchment — primary page bg */
-  --color-panel: #faf9f5;         /* Ivory — elevated surface */
-  --color-surface: #e8e6dc;       /* Warm Sand — button/input bg */
-  --color-surface-alt: #f0eee6;   /* Border Cream */
-  --color-card: #faf9f5;          /* Ivory — standard card */
-  --color-dark-surface: #30302e;  /* Dark charcoal — dark sections */
-  --color-dark-bg: #141413;       /* Near Black — dark page bg */
-
-  /* Text — warm-toned neutrals */
-  --color-primary: #141413;       /* Anthropic Near Black */
-  --color-secondary: #3d3d3a;     /* Dark Warm */
-  --color-tertiary: #5e5d59;      /* Olive Gray */
-  --color-quaternary: #87867f;    /* Stone Gray */
-  --color-on-dark: #b0aea5;       /* Warm Silver — text on dark */
-
-  /* Brand — Terracotta */
-  --color-accent: #c96442;        /* Terracotta Brand (true value) */
-  --color-accent-hover: #d97757;  /* Coral — lighter hover */
-  --color-accent-pressed: #b5532f;
-  --color-accent-text: #c96442;
-  --color-accent-tint: #faebe0;   /* Warm terracotta tint bg */
-  --color-accent-tint-strong: #f4d9c5;
-
-  /* Borders — warm cream */
-  --color-border: #f0eee6;        /* Border Cream — barely visible */
-  --color-border-strong: #e8e6dc; /* Border Warm — section dividers */
-  --color-border-dark: #30302e;
-
-  /* Ring shadows (Anthropic signature) */
-  --ring-warm: #d1cfc5;
-  --ring-deep: #c2c0b6;
-
-  /* Status */
-  --color-success: #10b981;
-  --color-error: #b53333;         /* Error Crimson — warm red */
-  --color-focus: #3898ec;         /* Focus Blue — only cool color */
-
-  /* Typography
-     Latin/digits: Lato (sans), Libre Baskerville (serif)
-     Chinese: PingFang TC / Noto Sans TC / Noto Serif TC via fallback chain */
-  --font-family-sans: 'Lato', 'PingFang TC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-family-body: 'Lato', 'PingFang TC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-family-display: 'Libre Baskerville', 'Noto Serif TC', 'Source Han Serif TC', 'Songti TC', Georgia, 'Times New Roman', serif;
-  --font-family-serif: 'Libre Baskerville', 'Noto Serif TC', 'Source Han Serif TC', 'Songti TC', Georgia, serif;
-  --font-family-mono: 'Berkeley Mono', 'ui-monospace', 'SF Mono', 'Menlo', monospace;
-}
-
-/* ===================================================================
-   Dark Mode — toggled via html[data-theme='dark'].
-   Strategy: keep the existing hardcoded Tailwind arbitrary utilities
-   (bg-[#f5f4ed] etc.) untouched and override each color via class
-   selectors below. This avoids touching every component.
+   Color System
+   Raw values live in --c-* and flip with html[data-theme]. Components
+   use the Tailwind utilities generated below (bg-bg, text-fg-3,
+   border-line, text-primary, bg-primary-tint …), so dark mode needs
+   no per-class overrides — change a value here and every page follows.
    =================================================================== */
 :root {
-  --color-page-bg: #f5f4ed;
-  --color-page-fg: #141413;
+  /* 中性色 Neutral */
+  --c-bg: #f8f8f6;              /* 背景 — page & sections */
+  --c-surface: #f4f4f0;         /* 輔色 — tags, placeholders, strips */
+  --c-fg: #1f1f1e;              /* 文字 — headings & primary text */
+  --c-fg-2: #3b3b39;            /* strong secondary text, button hover */
+  --c-fg-3: #5f5f5b;            /* body secondary */
+  --c-fg-4: #6b6b66;            /* meta / captions (≥4.5:1 on bg AND on surface cards) */
+  --c-fg-5: #b1b1ab;            /* placeholder icons, decorative */
+  --c-fill: rgba(31, 31, 30, 0.07); /* chips & icon tiles — a notch darker than whatever they sit on */
+  --c-line-soft: #ededea;       /* hairline, barely visible */
+  --c-line: #e4e4df;            /* default border / divider */
+  --c-line-strong: #cfcfc9;     /* hover border / ring */
+
+  /* 主色 Primary — 丹寧藍 Denim (Color Hunt #efece3 8fabd4 4a70a9 000000)
+     Interactive & structural: links, active nav, eyebrows, rules */
+  --c-primary: #4a70a9;         /* 4.7:1 on bg */
+  --c-primary-strong: #35598f;  /* text on primary-tint */
+  --c-primary-tint: #e8eef6;
+  --c-on-primary: #ffffff;
+
+  /* 輔助色 Secondary — 杏橘 Apricot Orange (#e37434, tint #ffe8db)
+     Emphasis only: highlight marks. Not for small text — use -strong */
+  --c-secondary: #e37434;
+  --c-secondary-strong: #9a4317;  /* 5.6:1 on secondary-tint */
+  --c-secondary-tint: #ffe8db;
+
+  /* 功能色 Functional — muted to sit with the palette */
+  --c-success: #2f7d63;         /* sage green */
+  --c-warning: #8f5f00;         /* amber, text-safe (fill: #ffc570) */
+  --c-error: #a4262c;           /* oxblood, from #790d16 */
+  --c-info: var(--c-primary);
 }
 
 html[data-theme='dark'] {
-  --color-page-bg: #1a1814;
-  --color-page-fg: #f0eee6;
+  /* 中性色 Neutral */
+  --c-bg: #171717;
+  --c-surface: #1f1f1e;
+  --c-fg: #f8f8f6;
+  --c-fg-2: #dcdcd8;
+  --c-fg-3: #a8a8a3;
+  --c-fg-4: #8e8e89;
+  --c-fg-5: #5c5c58;
+  --c-fill: rgba(248, 248, 246, 0.08);
+  --c-line-soft: #232322;
+  --c-line: #2a2a29;
+  --c-line-strong: #3a3a38;
 
-  /* Re-map @theme tokens so anything using the named utilities/vars
-     (skill-card hover ring, ::selection, page-fade overlay) flips too */
-  --color-bg: #1a1814;
-  --color-panel: #211f1b;
-  --color-surface: #2c2925;
-  --color-surface-alt: #272421;
-  --color-card: #211f1b;
-  --color-primary: #f0eee6;
-  --color-secondary: #dad6cc;
-  --color-tertiary: #a8a59a;
-  --color-quaternary: #87867f;
-  --color-border: #272421;
-  --color-border-strong: #2c2925;
-  --color-accent: #e07a55;
-  --color-accent-hover: #ec8c6a;
-  --color-accent-pressed: #c96442;
-  --color-accent-text: #e07a55;
-  --color-accent-tint: rgba(224, 122, 85, 0.14);
-  --color-accent-tint-strong: rgba(224, 122, 85, 0.22);
-  --ring-warm: #3a3631;
-  --ring-deep: #4a463f;
-  --color-error: #e15252;
-  --color-focus: #5aa9f0;
+  /* 主色 Primary */
+  --c-primary: #8fabd4;
+  --c-primary-strong: #b3c7e4;
+  --c-primary-tint: rgba(143, 171, 212, 0.14);
+  --c-on-primary: #171717;
+
+  /* 輔助色 Secondary */
+  --c-secondary: #f0955e;
+  --c-secondary-strong: #f6b48a;
+  --c-secondary-tint: rgba(240, 149, 94, 0.14);
+
+  /* 功能色 Functional */
+  --c-success: #6cc4a4;
+  --c-warning: #ffc570;
+  --c-error: #f08a8f;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-fg: var(--c-fg);
+  --color-fg-2: var(--c-fg-2);
+  --color-fg-3: var(--c-fg-3);
+  --color-fg-4: var(--c-fg-4);
+  --color-fg-5: var(--c-fg-5);
+  --color-fill: var(--c-fill);
+  --color-line-soft: var(--c-line-soft);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+
+  --color-primary: var(--c-primary);
+  --color-primary-strong: var(--c-primary-strong);
+  --color-primary-tint: var(--c-primary-tint);
+  --color-on-primary: var(--c-on-primary);
+
+  --color-secondary: var(--c-secondary);
+  --color-secondary-strong: var(--c-secondary-strong);
+  --color-secondary-tint: var(--c-secondary-tint);
+
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-error: var(--c-error);
+  --color-info: var(--c-info);
+}
+
+@theme {
+  /* Typography — one sans family for headings and body
+     Latin/digits: Goeist (sans), Goeist Mono (mono)
+     Chinese: PingFang TC / Noto Sans TC via fallback chain */
+  --font-family-sans: 'Goeist', 'PingFang TC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-body: 'Goeist', 'PingFang TC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-display: 'Goeist', 'PingFang TC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono: 'Goeist Mono', 'PingFang TC', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Tailwind font utility: `font-mono` → Goeist Mono (Swiss labels, indices) */
+  --font-mono: 'Goeist Mono', 'PingFang TC', ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
 /* Base Styles */
 html {
   scroll-behavior: smooth;
-  background-color: var(--color-page-bg);
+  background-color: var(--c-bg);
 }
 
 body {
   font-family: var(--font-family-body);
-  font-feature-settings: "cv01", "ss03";
   font-size: 1rem; /* 16px base */
-  color: var(--color-page-fg);
-  background-color: var(--color-page-bg);
-  line-height: 1.6;  /* Anthropic-signature relaxed reading */
+  color: var(--c-fg);
+  background-color: var(--c-bg);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -186,23 +223,31 @@ body {
   }
 }
 
-/* Enable Inter OpenType features on sans text */
-*:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.font-serif) {
-  font-feature-settings: "cv01", "ss03";
+/* Headings — Goeist SemiBold. A grotesk needs slightly negative tracking
+   as size grows; the .tracking-display-* utilities below tighten further
+   for the largest sizes.
+   Kept in @layer base on purpose: unlayered element rules beat every
+   Tailwind utility, which silently disabled leading-*, tracking-*,
+   font-mono and group-hover:text-* on all headings. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: var(--c-fg);
+  }
 }
 
-/* Anthropic Serif headings — Lora (literary, rounded, wider proportions).
-   Weight range 400-700 available; use 600 as default so Chinese (Noto Serif TC
-   fallback) reads with proper presence alongside Latin. */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-family-display);
-  font-weight: 600;
-  letter-spacing: normal;
-  line-height: 1.15;
-  color: var(--color-page-fg);
-}
+/* Display tracking (referenced by hero / section titles / stat numbers) */
+.tracking-display-xl { letter-spacing: -0.035em; }  /* 64–80px hero */
+.tracking-display-lg { letter-spacing: -0.03em; }   /* 56–64px page titles */
+.tracking-display    { letter-spacing: -0.025em; }  /* 48–56px section titles */
 
-/* Utility: force serif display */
+/* Tabular figures so stat numbers don't jitter */
+.stat-number { font-variant-numeric: tabular-nums; }
+
+/* Legacy class name kept for the navbar logo; now resolves to the sans display face */
 .font-serif {
   font-family: var(--font-family-display);
   font-weight: 600;
@@ -214,7 +259,7 @@ h1, h2, h3, h4, h5, h6 {
 .display-md { line-height: 1.20; }
 .display-sm { line-height: 1.30; }
 
-/* Linear holdover weight class — remap to 500 (Anthropic uses single serif weight) */
+/* Linear holdover weight class — remap to 500 */
 .font-weight-510 { font-weight: 500; }
 .font-weight-590 { font-weight: 500; }
 
@@ -271,15 +316,12 @@ body.menu-open {
 
 /* Nav Link Active State */
 .nav-link:hover {
-  color: rgba(201, 100, 66, 0.68);
+  color: color-mix(in srgb, var(--c-primary) 68%, transparent);
 }
 
-.nav-link.active {
-  color: #c96442;
-}
-
+.nav-link.active,
 .nav-link.active:hover {
-  color: #c96442;
+  color: var(--c-primary);
 }
 
 /* Project Card Filter Animation */
@@ -288,7 +330,7 @@ body.menu-open {
 }
 
 .project-card.visible {
-  display: flex;
+  display: grid; /* cards are subgrids — flex would break row alignment */
   animation: fadeIn 0.5s ease forwards;
 }
 
@@ -297,14 +339,14 @@ body.menu-open {
   to { opacity: 1; transform: scale(1); }
 }
 
-/* Page Transition Overlay — parchment (or dark canvas) */
+/* Page Transition Overlay */
 .page-fade-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: var(--color-page-bg);
+  background: var(--c-bg);
   z-index: 9999;
   opacity: 0;
   transition: opacity 0.5s ease;
@@ -315,14 +357,12 @@ body.menu-open {
   opacity: 1;
 }
 
-/* Skill Card — ring shadow on hover (Anthropic signature) */
-.skill-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.skill-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 0 1px #d1cfc5, 0 4px 24px rgba(20, 20, 19, 0.05);
+/* Rounded card — Bento cells, skill / PM cards, stats, project covers.
+   One place to tune radius, fill (輔色) and the hairline border. */
+@utility surface-card {
+  border-radius: 20px;
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-line);
 }
 
 /* Project Card Hover */
@@ -330,125 +370,13 @@ body.menu-open {
   transition: opacity 0.3s ease;
 }
 
-/* Background Pattern — faint terracotta dots on parchment */
-.skills-pattern {
-  background-image: radial-gradient(rgba(201, 100, 66, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Selection color — terracotta tint */
+/* Selection color */
 ::selection {
-  background: rgba(201, 100, 66, 0.25);
-  color: var(--color-page-fg);
-}
-
-/* ===================================================================
-   Dark mode color overrides for hardcoded Tailwind arbitrary utilities.
-   Each rule remaps a baked-in hex value to its dark-mode counterpart.
-   The escaped class selectors (.bg-\[\#hex\]) match exactly what
-   Tailwind 4 generates for arbitrary color values in JIT mode.
-   =================================================================== */
-
-/* === Backgrounds === */
-html[data-theme='dark'] .bg-\[\#f5f4ed\] { background-color: #1a1814; }
-html[data-theme='dark'] .bg-\[\#faf9f5\] { background-color: #211f1b; }
-html[data-theme='dark'] .bg-\[\#e8e6dc\] { background-color: #2c2925; }
-html[data-theme='dark'] .bg-\[\#f0eee6\] { background-color: #272421; }
-html[data-theme='dark'] .bg-\[\#f7f5ee\] { background-color: #1d1b18; }
-html[data-theme='dark'] .bg-\[\#f3f4f5\] { background-color: #22201d; }
-html[data-theme='dark'] .bg-\[\#ffffff\] { background-color: #1a1814; }
-html[data-theme='dark'] .bg-\[\#faebe0\] { background-color: rgba(224, 122, 85, 0.14); }
-html[data-theme='dark'] .bg-\[\#f4d9c5\] { background-color: rgba(224, 122, 85, 0.22); }
-
-/* Dark surfaces stay dark in both modes — but lift them slightly when
-   already on a dark canvas so they remain visually distinct */
-html[data-theme='dark'] .bg-\[\#141413\] { background-color: #f0eee6; }
-html[data-theme='dark'] .bg-\[\#30302e\] { background-color: #dad6cc; }
-
-/* === Borders === */
-html[data-theme='dark'] .border-\[\#e8e6dc\] { border-color: #2c2925; }
-html[data-theme='dark'] .border-\[\#f0eee6\] { border-color: #272421; }
-html[data-theme='dark'] .border-\[\#d1cfc5\] { border-color: #3a3631; }
-html[data-theme='dark'] .border-\[\#c2c0b6\] { border-color: #4a463f; }
-html[data-theme='dark'] .border-\[\#141413\] { border-color: #f0eee6; }
-html[data-theme='dark'] .border-\[\#30302e\] { border-color: #dad6cc; }
-html[data-theme='dark'] .border-\[\#c96442\]\/30 { border-color: rgba(224, 122, 85, 0.45); }
-
-/* hover:border-* variants */
-html[data-theme='dark'] .hover\:border-\[\#d1cfc5\]:hover { border-color: #3a3631; }
-html[data-theme='dark'] .hover\:border-\[\#e8e6dc\]:hover { border-color: #2c2925; }
-
-/* === Text === */
-html[data-theme='dark'] .text-\[\#141413\] { color: #f0eee6; }
-html[data-theme='dark'] .text-\[\#30302e\] { color: #dad6cc; }
-html[data-theme='dark'] .text-\[\#3d3d3a\] { color: #cbc7bc; }
-html[data-theme='dark'] .text-\[\#5e5d59\] { color: #a8a59a; }
-html[data-theme='dark'] .text-\[\#87867f\] { color: #87867f; }
-html[data-theme='dark'] .text-\[\#b0aea5\] { color: #9e9c92; }
-html[data-theme='dark'] .text-\[\#faf9f5\] { color: #141413; }
-html[data-theme='dark'] .text-\[\#c96442\] { color: #e07a55; }
-html[data-theme='dark'] .text-\[\#b5532f\] { color: #e07a55; }
-html[data-theme='dark'] .text-\[\#b5623d\] { color: #e07a55; }
-html[data-theme='dark'] .text-\[\#d97757\] { color: #ec8c6a; }
-
-/* hover:text-* */
-html[data-theme='dark'] .hover\:text-\[\#c96442\]:hover { color: #e07a55; }
-
-/* === Accent backgrounds (button states) === */
-html[data-theme='dark'] .hover\:bg-\[\#30302e\]:hover { background-color: #cbc7bc; }
-html[data-theme='dark'] .hover\:bg-\[\#faebe0\]:hover { background-color: rgba(224, 122, 85, 0.14); }
-html[data-theme='dark'] .hover\:bg-\[\#f0eee6\]:hover { background-color: #272421; }
-html[data-theme='dark'] .hover\:bg-\[\#faf9f5\]:hover { background-color: #211f1b; }
-
-/* === Ring shadow utilities — used heavily by skill-card / button hover === */
-html[data-theme='dark'] .shadow-\[0_0_0_1px_\#e8e6dc\] { box-shadow: 0 0 0 1px #2c2925; }
-html[data-theme='dark'] .shadow-\[0_0_0_1px_\#d1cfc5\] { box-shadow: 0 0 0 1px #3a3631; }
-html[data-theme='dark'] .hover\:shadow-\[0_0_0_1px_\#d1cfc5\]:hover { box-shadow: 0 0 0 1px #3a3631; }
-html[data-theme='dark'] .hover\:shadow-\[0_0_0_1px_\#e8e6dc\]:hover { box-shadow: 0 0 0 1px #2c2925; }
-
-/* === Bullets / dividers ::before colors set via Tailwind before:text-[#...] === */
-html[data-theme='dark'] .before\:text-\[\#c96442\]::before { color: #e07a55; }
-
-/* === Nav link active state (defined in this file above) === */
-html[data-theme='dark'] .nav-link.active,
-html[data-theme='dark'] .nav-link.active:hover {
-  color: #e07a55;
-}
-
-/* Experience timeline dot — uses #ffffff in baked shadow ring; soften
-   for dark mode by overriding the rule */
-html[data-theme='dark'] .shadow-\[0_0_0_4px_\#ffffff\2c 0_0_0_5px_rgba\(201\2c 100\2c 66\2c 0\.2\)\] {
-  box-shadow: 0 0 0 4px #211f1b, 0 0 0 5px rgba(224, 122, 85, 0.3);
-}
-
-/* Skill-card hover ring (defined in this file as #d1cfc5) */
-html[data-theme='dark'] .skill-card:hover {
-  box-shadow: 0 0 0 1px #3a3631, 0 4px 24px rgba(0, 0, 0, 0.4);
-}
-
-/* Background dot pattern — boost terracotta dot opacity slightly on dark */
-html[data-theme='dark'] .skills-pattern {
-  background-image: radial-gradient(rgba(224, 122, 85, 0.12) 1px, transparent 1px);
+  background: color-mix(in srgb, var(--c-primary) 25%, transparent);
+  color: var(--c-fg);
 }
 
 /* View Transition gap background — flips with theme */
-html[data-theme='dark'] ::view-transition {
-  background: #1a1814;
+::view-transition {
+  background: var(--c-bg);
 }
-
-/* === Responsive variants (max-md: prefix used by mobile nav drawer) ===
-   Tailwind 4 generates these wrapped in @media; we wrap our overrides
-   the same way so specificity & cascade match. */
-@media (max-width: 767.999px) {
-  html[data-theme='dark'] .max-md\:bg-\[\#faf9f5\] { background-color: #211f1b; }
-  html[data-theme='dark'] .max-md\:border-\[\#e8e6dc\] { border-color: #2c2925; }
-  html[data-theme='dark'] .max-md\:text-\[\#30302e\] { color: #dad6cc; }
-}
-
-/* === Hover/group-hover state variants === */
-html[data-theme='dark'] .hover\:bg-\[\#141413\]:hover { background-color: #f0eee6; }
-html[data-theme='dark'] .hover\:border-\[\#141413\]:hover { border-color: #f0eee6; }
-html[data-theme='dark'] .hover\:border-\[\#c96442\]:hover { border-color: #e07a55; }
-html[data-theme='dark'] .hover\:text-\[\#b5623d\]:hover { color: #e07a55; }
-html[data-theme='dark'] .hover\:text-\[\#faf9f5\]:hover { color: #141413; }
-html[data-theme='dark'] .group:hover .group-hover\:text-\[\#c96442\] { color: #e07a55; }

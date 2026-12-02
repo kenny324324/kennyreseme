@@ -31,10 +31,13 @@ export const ui = {
         '我主要做 <mark>App 介面規劃</mark> 與 <mark>跨平台開發</mark>，能從需求整理、<mark>畫面原型</mark>、功能實作一路做到上架與後續調整。公司專案以 <mark>.NET MAUI</mark> 為主，個人作品則持續使用 <mark>SwiftUI</mark> 與 <mark>Flutter</mark> 完成 App，並嘗試整合 <mark>AI</mark>、推播、雲端同步與訂閱功能。',
       work: '我的作品',
       experience: '我的經歷',
+      featured: '主打作品',
+      stack: '主要技術',
+      viewCase: '看案例',
       stats: {
-        years: 'Years',
-        projects: 'Projects',
-        platforms: 'Platforms'
+        years: '年經驗',
+        projects: '個 App 專案',
+        platforms: '個平台'
       }
     },
     about: {
@@ -113,9 +116,12 @@ export const ui = {
         'I work across <mark>app interface planning</mark> and <mark>cross-platform development</mark>, turning requirements, <mark>screen prototypes</mark>, and implementation into shipped products. My company work focuses on <mark>.NET MAUI</mark>, while my personal apps are built with <mark>SwiftUI</mark> and <mark>Flutter</mark>, often integrating <mark>AI</mark>, push notifications, cloud sync, and subscriptions.',
       work: 'View Work',
       experience: 'Experience',
+      featured: 'Featured',
+      stack: 'Core stack',
+      viewCase: 'View case',
       stats: {
         years: 'Years',
-        projects: 'Projects',
+        projects: 'Apps',
         platforms: 'Platforms'
       }
     },

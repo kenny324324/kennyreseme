@@ -25,8 +25,8 @@ export default defineConfig({
         scope: '/kennyreseme/',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#faf9f5',
-        background_color: '#faf9f5',
+        theme_color: '#f8f8f6',
+        background_color: '#f8f8f6',
         lang: 'zh-TW',
         icons: [
           { src: 'pwa/icon-192.png', sizes: '192x192', type: 'image/png' },

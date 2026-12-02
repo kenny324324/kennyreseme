@@ -24,13 +24,14 @@ const base = import.meta.env.BASE_URL;
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Sans+TC:wght@300..700&family=Noto+Serif+TC:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="preload" href={`${base}/fonts/goeist/Goeist-Variable.woff2`} as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href={`${base}/avatar.png`}>
 
   <!-- PWA -->
   <link rel="manifest" href={`${base}/manifest.webmanifest`}>
-  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1a1814" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8f8f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="KennyCV">
@@ -74,7 +75,7 @@ const base = import.meta.env.BASE_URL;
        new fades in (240ms). Solid bg on the root layer keeps the live DOM
        from showing through during the gap. Total ~640ms. */
     ::view-transition {
-      background: var(--color-page-bg);
+      background: var(--c-bg);
     }
     ::view-transition-old(root) {
       animation: 180ms cubic-bezier(0.4, 0, 1, 1) both fade-out;
@@ -214,7 +215,7 @@ const base = import.meta.env.BASE_URL;
     }
   </script>
 </head>
-<body class="bg-[#f5f4ed] text-[#141413]" data-lang={lang}>
+<body class="bg-bg text-fg" data-lang={lang}>
   <script is:inline>
     // Re-apply theme after View Transitions navigations — the data-theme
     // on <html> persists across swaps, but re-sync defensively in case
@@ -347,7 +348,7 @@ const base = import.meta.env.BASE_URL;
 
     // Number animation for stats
     function animateNumbers() {
-      const statNumbers = document.querySelectorAll('.stat-number');
+      const statNumbers = document.querySelectorAll('.about-stats .stat-number');
 
       statNumbers.forEach(number => {
         const originalText = number.textContent || '0';

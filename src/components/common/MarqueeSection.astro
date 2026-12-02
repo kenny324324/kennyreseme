@@ -14,7 +14,7 @@ const images = [
 ];
 ---
 
-<div class="marquee-section overflow-hidden border-y border-[#e8e6dc] py-3 select-none">
+<div class="marquee-section overflow-hidden border-y border-line py-3 select-none">
   <div class="marquee-track flex">
     {[...images, ...images].map((img) => (
       <img
@@ -30,10 +30,7 @@ const images = [
 <style>
   .marquee-section {
     cursor: grab;
-    background: #f7f5ee;
-  }
-  :global(html[data-theme='dark']) .marquee-section {
-    background: #1d1b18;
+    background: var(--c-surface);
   }
   .marquee-section.is-grabbing {
     cursor: grabbing;
