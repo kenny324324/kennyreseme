@@ -6,7 +6,7 @@ Challenge & Solution #1: Google Play Closed Testing Requirement
 
 **Solution:**I recruited testers through communities and friends, while using the waiting period to collect feedback and improve app quality.
 
-**Result:**Closed testing is still in progress, but tester feedback has already helped improve multiple features and the overall experience.
+**Result:**Gathered early usability feedback from Android testers while prioritizing steady production iterations, RevenueCat subscriptions, and Japanese book catalog expansion on the App Store.
 
 Challenge & Solution #2: App Store Review for Subscriptions
 

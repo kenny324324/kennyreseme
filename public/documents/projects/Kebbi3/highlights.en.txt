@@ -1,0 +1,11 @@
+Highlight 1: Synchronized Voice, Expressions, Lip-Sync & LEDs
+
+Connected live AI replies with facial animations, mood LEDs, and gestures across both a full-face mode and a chat-display mode—cleaning formatting marks and URLs out of replies so the robot speaks naturally instead of reading raw symbols aloud.
+
+Highlight 2: Custom Hardware Diagnostic Tool for Rapid Iteration
+
+Testing a robot by repeatedly speaking in a noisy office is slow and inconsistent. I built a dedicated diagnostic utility to inject test prompts and fine-tune face positioning and animations live, dramatically speeding up validation on unfamiliar hardware.
+
+Highlight 3: 11 Undocumented Vendor Limitations Handover
+
+Uncovered and documented **11 hardware and SDK behaviors missing from or contradicting official docs** (such as blocked floating subtitle areas, missing Back navigation, and system LED takeovers) in a structured risk guide for the team.

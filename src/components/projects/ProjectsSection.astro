@@ -2,32 +2,39 @@
 import SectionHeader from '../common/SectionHeader.astro';
 import ProjectCard from './ProjectCard.astro';
 import { getAppProjects, getSystemProjects, systemProjectIcons } from '../../data/projects';
-import { ui, type Language } from '../../i18n';
+import { getProjectPath, ui, type Language } from '../../i18n';
 
 interface Props {
   lang?: Language;
 }
 
 const { lang = 'zh-TW' } = Astro.props;
+const base = import.meta.env.BASE_URL;
 const text = ui[lang].projects;
+const viewCaseLabel = ui[lang].hero.viewCase;
 const appProjects = getAppProjects(lang);
 const systemProjects = getSystemProjects(lang);
-const personalProjectSlugs = new Set(['pickup', 'mish', 'findtoilets', 'mino', 'spostats', 'soulfeed']);
-const companyProjects = appProjects.filter((p) => !personalProjectSlugs.has(p.slug));
-const personalProjects = appProjects.filter((p) => personalProjectSlugs.has(p.slug));
-const showSystemProjects = false;
 
-// Card numbers run continuously across both groups (01, 02, …)
+const featuredPersonalSlugs = new Set(['pickup', 'findtoilets', 'mish']);
+const practicePersonalSlugs = new Set(['mino', 'spostats', 'soulfeed']);
+const companyProjects = appProjects.filter(
+  (p) => !featuredPersonalSlugs.has(p.slug) && !practicePersonalSlugs.has(p.slug)
+);
+const featuredPersonalProjects = appProjects.filter((p) => featuredPersonalSlugs.has(p.slug));
+const practicePersonalProjects = appProjects.filter((p) => practicePersonalSlugs.has(p.slug));
+
+// Card numbers run continuously across the 6 flagship App projects (01–06)
 const groups = [
   { id: 'projects-commercial', label: text.commercial, projects: companyProjects, offset: 0 },
-  { id: 'projects-personal', label: text.personal, projects: personalProjects, offset: companyProjects.length },
+  { id: 'projects-personal', label: text.personal, projects: featuredPersonalProjects, offset: companyProjects.length },
 ];
+const flagshipCount = companyProjects.length + featuredPersonalProjects.length;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section id="projects" class="projects py-24 lg:py-32 bg-bg">
   <div class="w-full max-w-[1400px] mx-auto px-5 md:px-6">
-    <SectionHeader index="03" title={text.title} eyebrow={text.eyebrow} class="mb-12 md:mb-16" />
+    <SectionHeader index="02" title={text.title} eyebrow={text.eyebrow} class="mb-12 md:mb-16" />
 
     {groups.map((group) => (
       <div id={group.id} class="mb-8 last:mb-0">
@@ -43,19 +50,94 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </div>
       </div>
     ))}
-  </div>
 
-  <!-- 其他系統專案：暫時隱藏，之後若要補，建議改成輕量案例卡，不套 App 詳情頁模板。 -->
-  {showSystemProjects && (
-    <div id="projects-system" class="w-full max-w-[1400px] mx-auto px-5 md:px-6 mt-20">
-      <div class="flex items-baseline gap-3 border-t border-line pt-3 mb-8">
-        <h3 class="text-[16px] font-[600] text-fg leading-[1.5]">{text.system}</h3>
+    <!-- 早期個人練習作品：精簡橫列，保持首頁視覺聚焦在 6 個主力代表作，同時保留完整內頁連結 -->
+    {practicePersonalProjects.length > 0 && (
+      <div id="projects-practice" class="mb-12">
+        <div class="flex items-baseline gap-3 border-t border-line pt-3 mb-5">
+          <h3 class="text-[15px] font-[590] text-fg-3 leading-[1.5]">{text.practice}</h3>
+          <span class="font-mono text-[13px] text-fg-4">{pad(practicePersonalProjects.length)}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+          {practicePersonalProjects.map((project) => (
+            <a
+              href={getProjectPath(project.slug, lang, base)}
+              class="group surface-card p-5 flex items-start gap-4 no-underline transition-colors duration-200 hover:bg-line-soft hover:border-line-strong"
+            >
+              {project.coverImage && (
+                <img
+                  src={project.coverImage}
+                  alt={project.title}
+                  class="w-12 h-12 rounded-[10px] object-cover flex-shrink-0 border border-line"
+                />
+              )}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="text-[16px] font-[600] text-fg leading-[1.3] truncate transition-colors duration-200 group-hover:text-primary">
+                    {project.title}
+                  </h4>
+                  <i class="fas fa-arrow-right text-[11px] text-fg-4 flex-shrink-0 transition-colors duration-200 group-hover:text-primary"></i>
+                </div>
+                <p class="mt-1.5 text-[14px] text-fg-3 leading-[1.5] line-clamp-2">{project.description}</p>
+              </div>
+            </a>
+          ))}
+        </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6">
-        {systemProjects.map((project) => (
-          <ProjectCard project={project} icon={systemProjectIcons[project.slug]} lang={lang} />
-        ))}
+    )}
+
+    <!-- 場域互動、硬體評估與互動原型（3 欄視覺卡片，與上方商業／個人代表作節奏對齊） -->
+    {systemProjects.length > 0 && (
+      <div id="projects-system" class="mt-10">
+        <div class="flex items-baseline gap-3 border-t border-line pt-3 mb-8">
+          <h3 class="text-[16px] font-[600] text-fg leading-[1.5]">{text.system}</h3>
+          <span class="font-mono text-[13px] text-fg-4">{pad(systemProjects.length)}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+          {systemProjects.map((project, i) => {
+            const detailPath = getProjectPath(project.slug, lang, base);
+            const cardNum = pad(flagshipCount + i + 1);
+            return (
+              <a
+                href={detailPath}
+                class="group surface-card overflow-hidden flex flex-col no-underline scroll-fade-in transition-colors duration-200 hover:bg-line-soft hover:border-line-strong"
+              >
+                {project.coverImage && (
+                  <div class="aspect-[4/3] w-full overflow-hidden border-b border-line bg-bg relative">
+                    <img
+                      src={project.coverImage}
+                      alt={project.title}
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                )}
+                <div class="p-6 flex flex-col flex-1">
+                  <div class="flex items-center justify-between gap-3 mb-3">
+                    <div class="inline-flex items-center gap-2 text-[13px] font-[590] text-primary">
+                      <i class={systemProjectIcons[project.slug] || 'fas fa-folder'} style="font-size: 13px;"></i>
+                      <span>{viewCaseLabel}</span>
+                      <i class="fas fa-arrow-right text-[10px] transition-transform duration-200 group-hover:translate-x-0.5"></i>
+                    </div>
+                    <span class="font-mono text-[12px] text-fg-4">{cardNum}</span>
+                  </div>
+                  <h4 class="text-[19px] md:text-[20px] font-[600] text-fg tracking-[-0.02em] leading-[1.35] mb-2.5 transition-colors duration-200 group-hover:text-primary">
+                    {project.title}
+                  </h4>
+                  <p class="text-fg-3 leading-[1.65] text-[14.5px] mb-5">{project.description}</p>
+                  <div class="mt-auto pt-4 border-t border-line flex flex-wrap gap-1.5">
+                    {project.techStack.map((tech) => (
+                      <span class="text-[12.5px] font-[510] text-fg-2 bg-fill px-2.5 py-1 rounded-full leading-[1.4]">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </a>
+            );
+          })}
+        </div>
       </div>
-    </div>
-  )}
+    )}
+  </div>
 </section>

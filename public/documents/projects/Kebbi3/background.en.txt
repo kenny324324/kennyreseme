@@ -1,0 +1,3 @@
+Before committing full engineering resources to a physical AI service robot project, vendor datasheets alone rarely reveal whether real-world conversations feel smooth or where hardware quirks will block delivery.
+
+I independently built an end-to-end feasibility prototype on a physical Kebbi 3 robot—verifying head-tap and voice prompts, live AI spoken replies, synchronized facial expressions, lip-sync, mood LEDs, and gestures—and delivered a **11-point undocumented limitation report** so the team could assess real deployment risks upfront.

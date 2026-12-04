@@ -88,10 +88,12 @@ export function parseHighlights(projectFolder: string, lang: Language = 'zh-TW')
       mediaType?: 'video' | 'image';
     } = { title, description };
 
-    // 檢查是否有對應的影片
+    // 檢查是否有對應的影片或圖片
     if (videoFiles[index + 1]) {
-      highlight.media = `/kennyreseme/documents/projects/${projectFolder}/Media/${videoFiles[index + 1]}`;
-      highlight.mediaType = 'video';
+      const filename = videoFiles[index + 1];
+      highlight.media = `/kennyreseme/documents/projects/${projectFolder}/Media/${filename}`;
+      const isImage = /\.(png|jpe?g|webp|svg|gif)$/i.test(filename);
+      highlight.mediaType = isImage ? 'image' : 'video';
     }
 
     highlights.push(highlight);
@@ -146,7 +148,21 @@ function getVideoFiles(projectFolder: string): Record<number, string> {
       3: '統計.MP4',
       4: '推播通知.MP4',
       5: '包裹歷程.MP4',
-      6: '小工具.MP4'
+      6: '小工具.MP4',
+      7: '動態島.MP4'
+    },
+    'SmartKiosk': {
+      1: '01-devices-overview.png',
+      2: '02-workspace-editor.png',
+      3: '03-device-settings.png',
+      4: '04-shared-layouts.png',
+      5: '05-kiosk-and-ai.png',
+      6: '06-android-pairing-and-iot.png'
+    },
+    'AIPrototypes': {
+      1: 'saas-admin.png',
+      2: 'agent-workbench.png',
+      3: 'voice-kiosk-pwa.png'
     }
   };
 
@@ -209,7 +225,7 @@ export function parseChallenges(projectFolder: string, lang: Language = 'zh-TW')
 /**
  * 尋找專案資料夾中的圖片檔案
  */
-function findProjectImage(projectFolder: string, baseName: string): string | undefined {
+export function findProjectImage(projectFolder: string, baseName: string): string | undefined {
   const extensions = ['.png', '.jpg', '.jpeg', '.svg'];
   for (const ext of extensions) {
     const filename = `${baseName}${ext}`;

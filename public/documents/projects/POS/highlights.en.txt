@@ -1,11 +1,11 @@
-Highlight 1: Clear Inventory Overview
+Highlight 1: At-a-Glance Daily Inventory Dashboard
 
-The home screen acts as the inventory dashboard, showing real-time warehouse stock through a "today's warehouse inventory" section. Clear product names and prominent quantity values let managers understand stock status at a glance.
+The home screen centers on live warehouse stock with crisp product labels and high-visibility counts, pairing quick entry buttons for sales and receiving so staff can act immediately.
 
-Highlight 2: Intuitive Scanning Interface
+Highlight 2: One-Handed Barcode Scanning Workflow
 
-The scanning screen uses a full-screen scan area with clear guidance for barcode scanning or manual input. Hardware scanning, manual entry, and preset quick options support different operating needs.
+Built for busy hands in warehouses and delivery trucks, the distraction-free scan view supports hardware scanners, manual entry, and quick presets—with a bottom drawer to verify scanned items on the spot and prevent double-counting.
 
-Highlight 3: Complete Transaction Document Tracking
+Highlight 3: Structured Receipt & Delivery Tracking
 
-The document detail structure organizes document numbers, customer data, timestamps, totals, and product lines with clear hierarchy and status labels, making complex transaction information easier to inspect.
+Every order is organized into clear cards showing document ID, customer details, timestamps, totals, line items, and status tags, making delivery sign-offs and reconciliation far easier.

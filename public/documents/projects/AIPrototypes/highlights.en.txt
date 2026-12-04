@@ -1,0 +1,11 @@
+Highlight 1: 14-Page Clickable Enterprise AI Admin Prototype
+
+Covers operations dashboards, tenant and organization management, usage metering, billing plans, API keys, and role permissions—combining clear visual hierarchy, interactive charts, and collapsible navigation so stakeholders could test admin workflows before engineering.
+
+Highlight 2: 16-Page AI Agent Workbench Prototype
+
+Simulates day-to-day AI assistant tuning with live chat testing, model switching, response-tone sliders, knowledge-source flows, and settings pages—letting teams click through realistic page transitions to lock down UX details early.
+
+Highlight 3: Voice-First Cultural Park Guide Prototype
+
+Built around "##replacing text boxes with a single microphone so visitors feel confident speaking##", pairing regional craft aesthetics with quick topic cards, 4-language switching, and a 60-second idle auto-reset suited for public touchscreens.

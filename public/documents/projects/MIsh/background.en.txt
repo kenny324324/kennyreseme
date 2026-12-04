@@ -1,5 +1,3 @@
-Mish is a reading tracker built for people who love books. The name comes from **minimal + shelf**, which also defines the app's core design idea: a minimalist bookshelf.
+Many reading apps either feel like noisy social feeds or force account creation before you can log a single book. Mish (from **minimal + shelf**) was designed as a quiet, pressure-free space to track books, focus on reading, and jot down thoughts.
 
-I built the app because I wanted a better tool for tracking reading progress, writing notes, and discovering new books. Existing apps either required paid book databases or did not match the lightweight interface I wanted, so I decided to build my own reading record tool.
-
-This was my first Flutter project. I had mainly used Swift before, with .NET MAUI as my only cross-platform experience. Flutter was a good way to explore a more mainstream cross-platform framework while keeping enough UI flexibility for a minimalist design. The project began in August 2025 and has continued through multiple iterations.
+Independently launched in August 2025 and continuously maintained since, it lets readers **start logging before signing up** and merges notes smoothly to the cloud once logged in. It supports 7 languages and subscriptions, with 2026 updates expanding **Japanese book search sources** and speeding up bookshelf loading.

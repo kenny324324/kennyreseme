@@ -1,0 +1,39 @@
+Challenge & Solution #1: Making Vertical Layout Authoring Foolproof for Non-Technical Staff
+
+**Situation:**Day-to-day updates had to be handled by on-site venue operators, who struggled with knowing required image pixel sizes, feared breaking live layouts when splitting cells, and hesitated to push changes across multiple displays.
+
+**Difficulty:**How to combine flexible multi-cell layout editing with consumer-grade simplicity and guardrails so operators feel confident making updates independently?
+
+**Solution:**Iterated extensively on the CMS workspace UI/UX into a split view: a scaled 43-inch standing kiosk preview on the left and a contextual cell inspector on the right. Directional split controls auto-distribute space, dragging dividers snaps to 1/2, 1/3, and 1/4 while displaying live pixel dimensions, cells can be swapped via drag-and-drop, deletions offer an instant undo toast, and shared-setting overwrites show a field-by-field diff dialog first.
+
+**Result:**Venue staff can independently swap visuals, reorganize pages, and publish across displays without relying on engineering support.
+
+Challenge & Solution #2: Eliminating Manual Device Setup with Single Shared APK & 6-Digit Pairing
+
+**Situation:**When onboarding a second physical venue, Android display builds diverged and on-site staff had to manually type backend URLs and long keys on a touch kiosk—leading to typos and version drift.
+
+**Difficulty:**How to let one shared APK connect cleanly to isolated venue backends in under 30 seconds with minimal on-screen typing?
+
+**Solution:**Consolidated the Android client into one shared Kotlin/Compose APK and redesigned onboarding around **6-digit time-limited pairing (10-minute TTL)**. The display shows only a large 6-digit code; entering it in any venue CMS automatically issues a per-device key and pushes theme colors and settings, safely unbinding previous venues when devices move.
+
+**Result:**Both venues now share one codebase and update channel, cutting new-device onboarding to under 30 seconds.
+
+Challenge & Solution #3: 43-Inch Standing Touch UX & Integrating Existing AI APIs Cleanly
+
+**Situation:**The kiosk needed to connect to the company's existing AI chat API service, yet early layouts suffered from keyboard occlusion on a 43-inch vertical screen, plus staging vs. production API parameter drift (`HTTP 422`) and SSE `: ping` keep-alive interference.
+
+**Difficulty:**Deliver walk-up usability for standing visitors (readable scale, non-obstructive input, smooth streaming cadence) while keeping client integration resilient across staging and production AI services.
+
+**Solution:**Rebuilt the native Compose chat screen for standing ergonomics (scaled typography, `imePadding()` keyboard tracking, voice input and TTS readout toggles) with an **18ms dynamic buffered typewriter loop** for smooth SSE display; on the integration side, aligned `agent_id` across endpoints, filtered SSE keep-alive lines, fixed `StateFlow` recomposition, and moved endpoint configuration to CMS push payloads.
+
+**Result:**Walk-up visitors interact effortlessly via touch or voice, and staging/production AI API switching works reliably without manual URL edits.
+
+Challenge & Solution #4: Fixing Admin I/O Stalls & Building Zero-DB UI Verification
+
+**Situation:**Under host disk spikes in production, admin pages briefly stalled; meanwhile, multiple rounds of CMS UI/UX polish (BoardUI styling, slide-over drawers, motion tuning) required repeatable visual checks without touching live client data.
+
+**Difficulty:**Synchronous `statSync`/`readFileSync` checks on every page request blocked the main thread during disk spikes, and manual screenshots risked leaking real venue content.
+
+**Solution:**Cached HTML templates in memory with async background mtime polling—removing disk I/O from the request path—and built zero-DB mock-API headless screenshot scripts (`tools/uitest/`) alongside 11 Android JUnit suites.
+
+**Result:**Delivered consistently snappy CMS responsiveness and repeatable visual QA for the 38-page operator deck and manual.

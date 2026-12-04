@@ -1,11 +1,11 @@
-Highlight 1: Dynamic Home Announcements
+Highlight 1: Home Announcement Carousel for Timely Alerts
 
-The home screen uses a carousel to surface important announcements immediately. The warm orange visual theme keeps messages noticeable, while automatic rotation and manual swiping help ensure users do not miss time-sensitive updates.
+Commuters cannot afford to miss route changes buried in nested menus. A ##warm-orange announcement carousel## sits at the top of the home screen with auto-rotation and manual swipe, surfacing critical updates the moment the app opens.
 
-Highlight 2: Interactive Map Interface
+Highlight 2: Tap-on-Map Stop Selection for Route Recruitment
 
-Users can tap directly on the map to choose nearby bus stops. Clear visual markers make the route-planning flow easier to understand and reduce the steps needed to select a pickup point.
+Instead of guessing stop locations from plain text lists, commuters can inspect ##clearly marked nearby stops## directly on an interactive map and tap to pick boarding points in fewer steps.
 
-Highlight 3: Route List Design
+Highlight 3: Scannable Route Cards Built for Rush Hour
 
-The route list uses a warm primary color, clean white background, and card-based hierarchy so users can quickly scan route information and choose the route they need.
+Dense schedule text was reorganized into clean, high-contrast cards with clear visual hierarchy so commuters can spot and select the right bus route quickly even on the move.

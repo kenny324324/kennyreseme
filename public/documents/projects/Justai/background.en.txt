@@ -1,1 +1,3 @@
-JustAI Customer Service System is a technical practice project centered on RAG data processing, OpenAI API integration, and embedding-based retrieval. It connects to internal APIs, processes data through a RAG flow, sends context to OpenAI for text generation, and displays AI replies in the app interface.
+JustAI Customer Service System was an early practice project exploring how to make enterprise AI Q&A feel natural instead of dumping cold, static walls of text on screen.
+
+I focused on turning design mockups into a responsive conversational interface with progressive typing animation and voice input, connecting knowledge-base retrieval and AI chat APIs as hands-on preparation for later commercial AI projects.

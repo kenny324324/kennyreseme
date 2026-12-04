@@ -1,0 +1,9 @@
+Design Process|Technology
+
+**Design Tokens & Domain Aesthetics:**Balanced warm editorial canvases with dense operational tables for SaaS consoles, and crafted heritage-inspired red/gold/ivory palettes for cultural voice kiosks.
+
+Engineering Process|Technology
+
+**Zero-Build Interactive Prototypes:**Delivered 30+ clickable pages in vanilla HTML/CSS/JS, Chart.js, and Web Speech API PWA.
+
+**Programmatic Motion Pipeline:**Built a **Remotion 4 + React 19 + TypeScript** shared-token engine with a custom virtual camera module (`camera.ts`) outputting 1080p and 4K videos.

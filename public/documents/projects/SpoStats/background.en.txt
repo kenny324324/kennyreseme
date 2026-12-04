@@ -1,5 +1,3 @@
-spo.stats is a Spotify personal listening statistics app built natively with **SwiftUI**, allowing users to inspect music listening habits and ranking changes at any time.
+As an avid Spotify listener, I wanted to see how my favorite tracks rise and fade over time—but most existing tools only show dry text lists. So I built a ##chart-first personal listening tracker## that turns raw rankings into readable visual trends.
 
-I built it because I am a heavy Spotify user and enjoy tracking listening habits. Existing tools usually present data as plain lists, so I wanted to create a chart-first listening stats tool with line charts, bar charts, and visual ranking trends.
-
-The project started in November 2025 and was paused in December 2025 because of Spotify Developer **Quota Mode** restrictions. Although the app was approved and published on the App Store, Development Mode only allows a very small whitelist of users, so I positioned it as a personal-use tool.
+Independently built and approved on the App Store in late 2025, the app is currently positioned honestly as a personal-use and portfolio project after Spotify tightened developer quota rules (limiting non-enterprise apps to a 5-user whitelist).

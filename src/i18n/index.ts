@@ -11,7 +11,7 @@ export const languages: Record<Language, string> = {
 
 export const ui = {
   'zh-TW': {
-    siteDescription: 'Mobile App 工程師，聚焦 Flutter、iOS/SwiftUI、App 上架、產品協作與 AI-assisted 開發流程',
+    siteDescription: 'Mobile App 工程師，聚焦 iOS（SwiftUI）、Flutter、Kotlin Compose 跨平台開發、App 上架與跨職能產品交付',
     nav: {
       home: '首頁',
       about: '關於我',
@@ -28,12 +28,15 @@ export const ui = {
       location: '台北，台灣 · Taipei, Taiwan',
       availability: 'Available for work',
       description:
-        '我主要做 <mark>App 介面規劃</mark> 與 <mark>跨平台開發</mark>，能從需求整理、<mark>畫面原型</mark>、功能實作一路做到上架與後續調整。公司專案以 <mark>.NET MAUI</mark> 為主，個人作品則持續使用 <mark>SwiftUI</mark> 與 <mark>Flutter</mark> 完成 App，並嘗試整合 <mark>AI</mark>、推播、雲端同步與訂閱功能。',
+        '我專注把複雜需求轉化為<mark>直覺好用的 App 與互動介面</mark>，能從需求拆解、<mark>互動原型</mark>、功能開發一路做到上架與長期維護。在公司累積交通購票、門市作業與多場域互動看板等商業交付，工作之外也獨立打造並持續營運多款 <mark>App Store 上架工具</mark>。',
       work: '我的作品',
       experience: '我的經歷',
       featured: '主打作品',
+      featuredTagline: 'iOS 獨立上架 · 台灣網購包裹追蹤',
       stack: '主要技術',
       viewCase: '看案例',
+      locationShort: '台北，台灣',
+      focusLine: 'Mobile App · UI/UX · 跨職能交付',
       stats: {
         years: '年經驗',
         projects: '個 App 專案',
@@ -44,35 +47,37 @@ export const ui = {
       title: '關於我',
       eyebrow: 'About',
       appProjects: 'App 專案',
-      years: '工作年資'
+      years: '工作年資（含實習）',
+      credentials: ['長庚大學資訊管理學系', 'TOEIC 835', '台北']
     },
     skills: {
       eyebrow: 'Skills',
       title: '專業技能',
-      description: '具備 App 介面規劃、跨平台開發、功能整合與產品上架經驗，也能在專案中協助需求整理、測試回饋與交付溝通。',
+      description: '結合介面設計思維、行動端開發與跨團隊交付經驗，把使用者痛點確實落地成穩定好用的產品。',
       proof: '應用經驗'
     },
     projects: {
       eyebrow: 'Projects',
       title: '專案作品',
-      commercial: '商業專案',
-      personal: '自主學習',
-      system: '其他系統專案'
+      commercial: '公司商業 App',
+      personal: '個人精選上架作品',
+      practice: '更多個人練習作品',
+      system: '場域互動、硬體評估與互動原型'
     },
     pm: {
       eyebrow: 'PM Work',
-      title: 'PM 與專案協作',
-      description: '參與政府與企業系統專案的 PM 協作，負責需求整理、客戶窗口、工程端溝通、進度追蹤與交付確認，並以 Notion 建立可追蹤的專案工作資料。',
-      currentScope: 'Current Scope',
+      title: 'PM 與系統專案交付',
+      description: '除行動端開發外，我也主導多項政府與企業系統的需求規劃、互動原型、上線驗收與中途接棒維運，幫團隊把模糊需求收斂成能如期交付的產品。',
+      currentScope: '交付範圍',
       currentScopeDescription:
-        '以中小企總兩案作為主要 PM 經驗，負責需求與文件整理；島嶼生吐司與文策院投後則以客戶窗口、需求轉交與完成確認為主。透過 Notion 統整需求、BUG、測試項目、驗收狀態與交付文件，讓客戶回饋、工程處理與專案進度保持一致。',
-      outputs: '產出',
-      supportTitle: 'PM 協作與文件支援'
+        '以下精選 4 個最具代表性的系統交付案例，涵蓋大型競賽平台、全國性雙語官網改版、多階段媒合系統，以及前同事離職後中途接棒維運的客戶專案（均已去識別化）。',
+      outputs: '關鍵成果',
+      supportTitle: '其他交付與協作經驗'
     },
     experience: {
       eyebrow: 'Experience',
       title: '工作經歷',
-      description: '目前的經歷集中在 App 開發、UI/UX 規劃與專案協作，從公司商業專案到個人上架作品，都以實際產品經驗為核心。'
+      description: '近三年橫跨商業 App 開發、系統交付與獨立產品營運，每一段經歷都聚焦在解決真實場域問題並穩定交到使用者手上。'
     },
     projectDetail: {
       background: '專案背景',
@@ -96,7 +101,7 @@ export const ui = {
     }
   },
   en: {
-    siteDescription: 'Mobile App Engineer focused on Flutter, iOS/SwiftUI, app release, product collaboration, and AI-assisted development workflows.',
+    siteDescription: 'Mobile App Engineer focused on iOS (SwiftUI), Flutter, Kotlin Compose cross-platform development, App Store releases, and cross-functional product delivery.',
     nav: {
       home: 'Home',
       about: 'About',
@@ -113,12 +118,15 @@ export const ui = {
       location: 'Taipei, Taiwan',
       availability: 'Available for work',
       description:
-        'I work across <mark>app interface planning</mark> and <mark>cross-platform development</mark>, turning requirements, <mark>screen prototypes</mark>, and implementation into shipped products. My company work focuses on <mark>.NET MAUI</mark>, while my personal apps are built with <mark>SwiftUI</mark> and <mark>Flutter</mark>, often integrating <mark>AI</mark>, push notifications, cloud sync, and subscriptions.',
+        'I turn complex requirements into <mark>intuitive apps and interfaces</mark>—taking products from specs and <mark>interactive prototypes</mark> through engineering, store release, and long-term maintenance. My work spans commercial transit, retail, and multi-venue kiosk projects alongside <mark>self-published App Store tools</mark>.',
       work: 'View Work',
       experience: 'Experience',
       featured: 'Featured',
+      featuredTagline: 'Self-published iOS · Parcel tracker',
       stack: 'Core stack',
       viewCase: 'View case',
+      locationShort: 'Taipei, Taiwan',
+      focusLine: 'Mobile App · UI/UX · Product Delivery',
       stats: {
         years: 'Years',
         projects: 'Apps',
@@ -129,35 +137,37 @@ export const ui = {
       title: 'About',
       eyebrow: 'About',
       appProjects: 'App Projects',
-      years: 'Years Experience'
+      years: 'Years (incl. intern)',
+      credentials: ['B.S. in Information Management, Chang Gung Univ.', 'TOEIC 835', 'Taipei']
     },
     skills: {
       eyebrow: 'Skills',
       title: 'Skills',
-      description: 'I combine app interface planning, cross-platform development, feature integration, store launch experience, and project coordination across real product work.',
+      description: 'Combining interface design thinking, mobile engineering, and cross-functional delivery to turn real user pain points into reliable shipped products.',
       proof: 'Used in'
     },
     projects: {
       eyebrow: 'Projects',
       title: 'Projects',
-      commercial: 'Commercial Projects',
-      personal: 'Self-Initiated',
-      system: 'Other System Projects'
+      commercial: 'Commercial Apps',
+      personal: 'Featured Self-Published Apps',
+      practice: 'Earlier Practice Apps',
+      system: 'Venue Kiosk, Hardware POC & Prototypes'
     },
     pm: {
       eyebrow: 'PM Work',
-      title: 'PM & Project Collaboration',
-      description: 'I support government and business system projects by organizing requirements, client communication, engineering handoff, progress tracking, and delivery confirmation in Notion.',
-      currentScope: 'Current Scope',
+      title: 'PM & System Delivery',
+      description: 'Beyond mobile engineering, I lead product scoping, interactive prototypes, launch QA, and mid-stream project handovers—helping teams turn ambiguous goals into on-time launches.',
+      currentScope: 'Delivery Scope',
       currentScopeDescription:
-        'My main PM experience is centered on two NASME projects, where I organize requirements and documentation. For Island Toast and TAICCA post-investment systems, I serve as the client-facing coordinator, translating requests into trackable engineering tasks and keeping feedback, fixes, testing, acceptance, and delivery materials aligned in Notion.',
-      outputs: 'Outputs',
-      supportTitle: 'PM Collaboration & Documentation Support'
+        'Four selected delivery engagements spanning a national AI competition portal, a bilingual association revamp, a multi-stage matching platform, and mid-stream client handovers (all de-identified).',
+      outputs: 'Key Outcomes',
+      supportTitle: 'Additional Delivery & Operations Experience'
     },
     experience: {
       eyebrow: 'Experience',
       title: 'Experience',
-      description: 'My experience spans app development, UI/UX planning, and project collaboration, with practical product work across commercial apps and self-published personal apps.'
+      description: 'Three years across commercial app engineering, system delivery, and independent product ownership—always focused on solving practical problems and shipping reliably.'
     },
     projectDetail: {
       background: 'Project Background',

@@ -1,5 +1,3 @@
-The TUAN AI Assistant App was commissioned by Hafeice as a voice-based interactive application. The goal was to build an AI conversation platform that combined licensed artist portraits with conversational AI.
+The TUAN AI Assistant App was a four-month commercial project built around licensed artist personas—designed to feel like talking to a familiar companion rather than typing into a plain text chatbot.
 
-The technical scope included speech recognition, natural language processing, voice synthesis that could convert AI text replies into a specific artist-like voice, and image processing that made artist photos appear to speak dynamically.
-
-The project lasted four months and required a cross-platform mobile app, multiple API integrations, and an interface designed around voice interaction.
+While the broader team integrated speech recognition, conversational AI, voice synthesis, and animated portrait services, I focused on **cross-platform mobile UI and interaction development**: implementing one-tap third-party sign-in, smooth voice input across iOS and Android, and Google Calendar scheduling flows connected to those backend services.

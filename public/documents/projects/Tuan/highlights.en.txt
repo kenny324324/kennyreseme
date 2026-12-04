@@ -1,11 +1,11 @@
-Highlight 1: Third-Party Login
+Highlight 1: One-Tap Social Sign-In Without Friction
 
-The app provides Google, Facebook, and Apple login options so users can quickly sign in with existing accounts. This reduces registration friction and lets users start using the AI assistant immediately.
+Google, Facebook, and Apple login options remove tedious registration forms so first-time users can jump straight into talking with their virtual assistant.
 
-Highlight 2: Calendar Integration
+Highlight 2: Guided Calendar Connection
 
-Users can create Google Calendar events through voice conversation without leaving the assistant interface. For example, after saying a meeting time, the assistant can create the calendar event automatically.
+A clear, step-by-step authorization flow lets users connect their Google Calendar with confidence inside the app, enabling seamless schedule syncing without switching apps.
 
-Highlight 3: Intuitive Voice Interaction UI
+Highlight 3: Natural Voice-First Conversation & Scheduling
 
-The interface places the artist portrait at the center and pairs it with a familiar voice input button, making the experience feel closer to a real conversation while allowing users to switch between voice and text input.
+Centering the character portrait above an accessible voice/text toggle makes interactions feel conversational. Users can simply say a meeting time aloud to create a calendar event without leaving the chat screen.

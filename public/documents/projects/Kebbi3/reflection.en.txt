@@ -1,0 +1,5 @@
+Reflection & Takeaways
+
+**Build a Probe First for Unfamiliar Hardware SDKs:**A dedicated adb-driven probe isolated undocumented vendor quirks far faster than debugging inside a full app.
+
+**A Good POC Surfaces Real Risks Honestly:**Beyond proving the E2E chain worked on physical hardware, documenting all 11 SDK limits and untested field-ASR risks gave the engineering team clear decision inputs.

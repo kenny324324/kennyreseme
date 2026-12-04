@@ -5,7 +5,8 @@ import {
   parseProcess,
   parseReflection,
   parseLinks,
-  parseCustomSections
+  parseCustomSections,
+  findProjectImage
 } from '../utils/contentLoader';
 import type { Language } from '../i18n';
 import type { ProjectMetric } from './projects';
@@ -80,8 +81,8 @@ const projectMeta: Record<string, ProjectMeta> = {
   bus: {
     slug: 'bus',
     title: '跳蛙公車2.0',
-    subtitle: '公司商業專案｜跨平台交通購票 App 改版',
-    description: '跳蛙公車 2.0 是公司承接的交通購票 App 改版專案。我在專案中負責 Figma 介面規劃與 .NET MAUI App 開發，參與購票流程、募集路線地圖、Google 登入與 Firebase 推播等功能，協助產品完成 App Store 與 Google Play 上架。',
+    subtitle: '公司商業專案｜讓通勤族更好找車、買票的跨平台改版',
+    description: '針對舊版介面雜亂、募集新路線只能看文字猜站牌的痛點，重新梳理通勤族的找車與訂票體驗。我負責 App 端的介面改版提案與跨平台實作，對齊後端接口、地圖選站與到站通知，協助產品順利在 App Store 與 Google Play 正式上架。',
     categories: ['maui'],
     techStack: ['.NET MAUI', 'Figma', 'Google登入', '地圖整合', 'Firebase推播', 'UI改版'],
     folder: 'Bus',
@@ -93,8 +94,8 @@ const projectMeta: Record<string, ProjectMeta> = {
   tuan: {
     slug: 'tuan',
     title: '今皓TUAN AI助理APP',
-    subtitle: '公司商業專案｜AI 虛擬 IP 互動 App',
-    description: '今皓 TUAN AI 助理 App 是公司承接的虛擬 IP 互動應用，目標是讓使用者透過語音或文字和授權藝人角色對話。我參與 .NET MAUI App 開發，負責第三方登入、語音輸入、AI 助理互動與 Google 行事曆流程，並協助串接多項 AI 與影像相關服務。',
+    subtitle: '公司商業專案｜像和真人互動的授權虛擬角色語音助理',
+    description: '把冷冰冰的文字機器人改造成能聽、能說的授權藝人虛擬助理，讓使用者開口就能聊天與安排行程。我負責 App 端互動介面、一鍵第三方登入、語音輸入與 Google 行事曆串接，並對接團隊整合的語音與影像服務。',
     categories: ['maui', 'ai'],
     techStack: ['.NET MAUI', 'AI助理', '語音輸入', '第三方登入', 'Google行事曆'],
     folder: 'Tuan'
@@ -102,26 +103,17 @@ const projectMeta: Record<string, ProjectMeta> = {
   pos: {
     slug: 'pos',
     title: '島嶼生吐司 手持POS',
-    subtitle: '公司商業專案｜內部營運手持 POS',
-    description: '島嶼生吐司手持 POS 是供內部司機、門市與倉庫使用的營運 App，用來處理進貨、銷貨、庫存核對與單據追蹤。我負責 .NET MAUI App 與前端實作，串接後端 API 並整合條碼掃描流程，讓現場人員能用掃描與數量核對完成日常作業。',
+    subtitle: '公司商業專案｜取代紙本核對的門市與倉管手持作業 App',
+    description: '解決司機配送、門市驗貨與倉庫盤點靠紙本人工對帳耗時又容易出錯的現場痛點。我負責跨平台 App 端畫面、單手條碼掃描流程與單據追蹤實作，每週依第一線人員回饋快速微調至正式投入日常營運。',
     categories: ['maui'],
     techStack: ['.NET MAUI', 'API串接', '硬體整合', '條碼掃描', '內部系統'],
     folder: 'POS'
   },
-  justai: {
-    slug: 'justai',
-    title: 'JustAI 客服系統',
-    subtitle: 'AI 聊天機器人介面',
-    description: 'AI聊天機器人介面開發練習專案，整合RAG技術與OpenAI API，從Figma設計稿實作完整客服對話介面',
-    categories: ['maui', 'ai'],
-    techStack: ['RAG技術', 'OpenAI API', 'AI聊天介面'],
-    folder: 'Justai'
-  },
   mino: {
     slug: 'mino',
     title: 'Mino 待辦清單',
-    subtitle: '個人作品｜第一個 SwiftUI 上架 App',
-    description: 'Mino 是我第一次把個人 App 從想法做到 App Store 上架的作品，題目選擇待辦清單，是為了完整練習 iOS App 常見的資料、提醒與同步流程。我負責 UI 設計、SwiftUI 開發、待辦資料管理、iCloud 同步與本地推播提醒，也透過這個專案建立完整的 iOS 開發與上架流程經驗。',
+    subtitle: '個人練習上架｜第一個從零獨立上架 App Store 的 iOS 作品',
+    description: '第一個從想法設計、功能開發到商店審核全程獨立完成的 iOS 作品。以柔和低干擾的莫蘭迪視覺搭配跨裝置雲端同步與 10 種彈性重複提醒，完整跑通原生 iOS 產品開發與上架流程。',
     categories: ['swift'],
     techStack: ['SwiftUI', 'iCloud', '推播提醒', 'App Store', '自主學習'],
     folder: 'Mino'
@@ -129,10 +121,10 @@ const projectMeta: Record<string, ProjectMeta> = {
   mish: {
     slug: 'mish',
     title: 'Mish 閱讀筆記',
-    subtitle: '個人作品｜Flutter 閱讀紀錄與書籍管理 App',
-    description: 'Mish 從「極簡書櫃」這個概念出發，想讓閱讀紀錄、心得與書籍探索都能維持輕量、不打擾。我使用 Flutter 完成跨平台介面與功能架構，整合 Google Books API、Firebase 雲端同步、閱讀統計、7 種語言與訂閱功能；這也是我第一個 Flutter 專案，累積了 RevenueCat 訂閱與 App Store 審核經驗。',
+    subtitle: '個人作品｜輕量不打擾的 7 語系閱讀書櫃 App',
+    description: '為喜歡安靜閱讀的人打造的「極簡書櫃」，解決坊間閱讀工具介面雜亂、必須先註冊才能記筆記的門檻。我從介面設計、免登入體驗、雲端合併同步到訂閱方案全程獨立完成並上架，2026 年持續依回饋擴充日本書目與改善書櫃開啟速度。',
     categories: ['flutter'],
-    techStack: ['Flutter', 'Firebase', 'Google Books API', 'RevenueCat', 'Provider', '多語言（7種）', '自主學習'],
+    techStack: ['Flutter', 'Firebase', 'Google Books API', '日本書目擴充', 'RevenueCat', '7 語系'],
     folder: 'MIsh',
     defaultLinks: {
       appstore: 'https://apps.apple.com/tw/app/mish-%E9%96%B1%E8%AE%80%E7%AD%86%E8%A8%98-%E6%95%B4%E7%90%86%E6%83%B3%E6%B3%95%E8%88%87%E6%9B%B8%E5%96%AE%E7%AE%A1%E7%90%86/id6749848120'
@@ -141,31 +133,30 @@ const projectMeta: Record<string, ProjectMeta> = {
   pickup: {
     slug: 'pickup',
     title: 'Pickup 取貨吧',
-    subtitle: '個人作品｜SwiftUI 包裹追蹤與貨態查詢 App',
-    description: 'Pickup 取貨吧的出發點，是解決自己網購時需要在不同物流網站之間來回查詢的麻煩。這款 App 以 SwiftUI 搭配 Firebase 建立完整架構，實作 AI 截圖辨識、物流查詢、即時推播、小工具、統計儀表板與 StoreKit 2 訂閱功能，讓待取包裹可以集中管理；目前已累積超過 2,000 次首次下載、3,000 位使用者與 4,000 個追蹤包裹。',
+    subtitle: '個人作品｜台灣網購族一站式包裹追蹤 App',
+    description: '為解決網購一次買多樣商品、卻得在各家物流網站反覆查單號的痛點而獨立打造。從介面設計、截圖自動建單、到店即時推播到鎖定畫面與動態島取件卡片全程一手包辦，上架後持續迭代至 2.3.x 版，目前已累積超過 5,600 位使用者與 7,300 件追蹤包裹（上方數據即時同步自後端）。',
     categories: ['swift'],
-    techStack: ['SwiftUI', 'Firebase', 'Gemini AI', 'SwiftData', 'WidgetKit', 'StoreKit 2', '自主學習'],
+    techStack: ['SwiftUI', 'Firebase Functions', 'SwiftData', 'Gemini AI', 'WidgetKit', 'Live Activity', 'StoreKit 2'],
     folder: 'Pickup',
     metrics: [
-      { value: '2,000+', label: '首次下載' },
-      { value: '3,000+', label: '使用者' },
-      { value: '4,000+', label: '追蹤包裹' }
+      { value: '5,600+', label: '使用者', liveKey: 'pickupUsers' },
+      { value: '7,300+', label: '追蹤包裹', liveKey: 'pickupPackages' }
     ]
   },
   findtoilets: {
     slug: 'findtoilets',
     title: 'FindToilets 找廁所',
-    subtitle: '個人作品｜台灣公廁地圖查詢 App',
-    description: 'FindToilets 來自外出時臨時找不到廁所的不便，因此我把它做成專門查詢台灣公廁的地圖 App。專案使用 SwiftUI、MapKit 與 CloudKit，整合環境部公開資料、地點分組、樓層解析、動態標記管理與社群評分功能，讓使用者能更快找到附近可用的廁所；目前已上架 App Store。',
+    subtitle: '個人作品｜離線可用的全臺公廁地圖 App',
+    description: '為了解決外出臨時急著找廁所、卻不知道哪裡乾淨或有沒有開門的焦慮，整合環境部超過 12,000 筆全臺公廁資料做成斷網也能快速查詢的地圖工具。2026 年主動完成資料源遷移，補齊營業時間與無障礙／親子篩選，並回應使用者回饋順手推出免安裝的網頁版地圖。',
     categories: ['swift'],
-    techStack: ['SwiftUI', 'MapKit', 'CloudKit', 'CoreLocation'],
+    techStack: ['SwiftUI', 'MapKit', 'CloudKit', '離線快取', '四語系', '資料遷移'],
     folder: 'FindToilets'
   },
   spostats: {
     slug: 'spostats',
     title: 'spo.stats for Spotify',
-    subtitle: '個人作品｜Spotify 聆聽統計與圖表 App',
-    description: 'spo.stats 來自我想更直覺追蹤 Spotify 聆聽變化的需求，因此把歌曲、藝人與專輯排名做成以圖表為核心的 App。我使用 SwiftUI 原生繪圖實作排名趨勢、Spotify API 授權、歷史資料追蹤、CloudKit 跨裝置同步與圖表動畫；專案已上架 App Store，但受 Spotify API 配額政策限制，目前定位為個人使用工具。',
+    subtitle: '個人練習上架｜把聽歌排行變成互動趨勢圖表的個人工具',
+    description: '不滿足於市面上冷冰冰的聽歌名次清單，獨立打造以互動折線圖與長條圖為核心的 Spotify 個人聆聽追蹤工具，支援跨裝置同步與 7 天排名演變；已順利通過 App Store 審核上架，受限於平台開發者名額政策目前定位為個人長期使用作品。',
     categories: ['swift'],
     techStack: ['SwiftUI', 'Spotify API', 'OAuth 2.0 PKCE', 'CloudKit', '自主學習'],
     folder: 'SpoStats',
@@ -176,82 +167,130 @@ const projectMeta: Record<string, ProjectMeta> = {
   soulfeed: {
     slug: 'soulfeed',
     title: 'SoulFeed',
-    subtitle: '個人練習｜Flutter AI 角色留言板 MVP',
-    description: 'SoulFeed 嘗試把 AI 回覆包裝成像社群留言一樣的互動，而不是一般聊天機器人的單一回答。使用者輸入今天做的一件事後，多個 AI 角色會給出評論、分數與後續對話。我用 Flutter 完成介面、角色提示詞、登入、歷史紀錄、Firebase 同步與 Gemini / DeepSeek 串接；目前為練習專案，尚未上架。',
+    subtitle: '個人實驗原型｜讓五個性格鮮明的 AI 角色陪你聊日常的動態牆',
+    description: '跳脫傳統一問一答聊天室，把分享日常小事做成「內心動態牆」：寫下今天做的事後，五種截然不同的 AI 角色會輪流留言打分並延續對話，同時支援免登入先試玩與雲端同步；目前為未上架的實驗原型。',
     categories: ['flutter'],
     techStack: ['Flutter', 'Gemini AI', 'DeepSeek', 'Firebase', '第三方登入', '自主學習'],
     folder: 'SoulFeed',
     defaultLinks: {
       github: 'https://github.com/kenny324324/chat.git'
     }
+  },
+  'smart-kiosk': {
+    slug: 'smart-kiosk',
+    title: '跨場域智慧互動看板系統',
+    subtitle: '場域子系統｜展示端互動體驗 × 視覺化排版後台 UI/UX',
+    description: '因應公司多處實體場域需求打造的 43 吋直立互動看板與雲端後台。我花最多心力的核心在「展示機該給訪客看什麼、怎麼操作最直覺」以及「讓非技術現場人員拖拉就能完成排版、30 秒配對上線」；一套系統穩定服務兩座合作場域，並把公司既有的 AI 客服與園區測站服務轉譯成訪客一眼看懂的互動畫面。',
+    categories: ['android', 'ai'],
+    techStack: ['Kotlin / Compose', '後台 UI/UX 設計', '所見即所得排版', '6 碼配對 & OTA', '串接 AI / 測站 API', '11 支單元測試'],
+    folder: 'SmartKiosk',
+    metrics: [
+      { value: '2 座', label: '實體合作場域' },
+      { value: 'v1.63', label: '單一共用 App' },
+      { value: '11 支', label: '核心邏輯測試' }
+    ]
+  },
+  'kebbi-poc': {
+    slug: 'kebbi-poc',
+    title: '服務型機器人語音互動實機評估（POC）',
+    subtitle: '硬體整合探索｜實機語音、表情與 AI 對話可行性驗證',
+    description: '在團隊決定是否正式投入機器人專案前，我獨立完成實體服務型機器人串接 AI 語音回覆與動作表情的實機驗證，自製測試工具加快除錯速度，並完整列出 11 項原廠文件未記載的硬體與系統限制，讓團隊能精準評估導入風險。',
+    categories: ['android', 'ai'],
+    techStack: ['Android 15 / Java', 'NuwaSDK', 'AI 串流串接', 'ADB 測試工具'],
+    folder: 'Kebbi3'
+  },
+  'ai-prototypes': {
+    slug: 'ai-prototypes',
+    title: 'AI 產品互動原型與展示介面群',
+    subtitle: 'UI/UX 與互動原型｜企業 AI 客服前後台原型 ＆ 文化園區語音導覽',
+    description: '為了讓客戶與團隊在開發前就能直接點開體驗、提早收斂需求，我獨立製作企業 AI 客服 16 頁操作台、14 頁營運儀表板原型與 4K 產品動效（正式版前端由同事負責），並設計以「單一麥克風取代打字框」為核心的文化園區雙語語音導覽原型。',
+    categories: ['ui-design', 'ai'],
+    techStack: ['HTML / CSS / JS', 'Chart.js', '語音導覽 PWA', 'Remotion 4K'],
+    folder: 'AIPrototypes'
   }
 };
 
 const projectMetaTranslations: Record<string, Partial<Pick<ProjectMeta, 'title' | 'subtitle' | 'description' | 'techStack' | 'metrics'>>> = {
   bus: {
     title: 'WowBus 2.0',
-    subtitle: 'Commercial Project | Cross-Platform Transit Ticketing App Redesign',
-    description: 'WowBus 2.0 is a transit ticketing app redesign delivered as a company project. I worked on Figma interface planning and .NET MAUI app development, contributing to ticketing flows, route recruitment maps, Google login, and Firebase push notifications while helping the product ship on the App Store and Google Play.',
+    subtitle: 'Commercial Project | Clearer Commuter Ticketing & Map Route Discovery',
+    description: 'Refreshed an aging transit app where commuters struggled to find tickets or pick stops for new routes. I led the app-side UI/UX redesign proposal and cross-platform implementation, aligning map stop selection, account login, and arrival notifications through App Store and Google Play launch.',
     techStack: ['.NET MAUI', 'Figma', 'Google Login', 'Maps', 'Firebase Push', 'UI Redesign']
   },
   tuan: {
     title: 'TUAN AI Assistant App',
-    subtitle: 'Commercial Project | AI Virtual-IP Interaction App',
-    description: 'The TUAN AI Assistant App is a virtual-IP interaction product built around voice and text conversations with licensed artist personas. I participated in .NET MAUI development, covering third-party login, voice input, AI assistant interaction, Google Calendar flows, and integration support for AI and image-related services.',
+    subtitle: 'Commercial Project | Voice-First Virtual Character Companion',
+    description: 'Turned a text chatbot concept into a conversational companion featuring licensed artist personas so users can chat and schedule events naturally by voice. I built the mobile interaction flows, one-tap social sign-in, voice input, and Google Calendar integration connected to the team’s voice and portrait services.',
     techStack: ['.NET MAUI', 'AI Assistant', 'Voice Input', 'Third-party Login', 'Google Calendar']
   },
   pos: {
     title: 'Island Toast Handheld POS',
-    subtitle: 'Commercial Project | Internal Operations POS',
-    description: 'Island Toast Handheld POS is an internal operations app for drivers, stores, and warehouse staff to handle purchasing, sales, inventory checks, and document tracking. I implemented the .NET MAUI app frontend, connected backend APIs, and integrated barcode scanning so on-site staff could complete daily operations with scanning and quantity verification.',
+    subtitle: 'Commercial Project | Barcode-Driven Handheld Operations for Stores & Drivers',
+    description: 'Replaced slow, error-prone paper stock sheets for bakery drivers, store clerks, and warehouse staff. I built the cross-platform mobile interface, one-handed barcode scanning flow, and structured receipt tracking, iterating weekly on real field feedback until full daily rollout.',
     techStack: ['.NET MAUI', 'API Integration', 'Hardware Integration', 'Barcode Scanning', 'Internal System']
-  },
-  justai: {
-    title: 'JustAI Customer Service System',
-    subtitle: 'AI Chatbot Interface',
-    description: 'A practice project for building an AI chatbot interface, integrating RAG concepts and the OpenAI API while implementing a complete customer-service conversation UI from Figma designs.',
-    techStack: ['RAG', 'OpenAI API', 'AI Chat Interface']
   },
   mino: {
     title: 'Mino To-Do List',
-    subtitle: 'Personal Project | My First Published SwiftUI App',
-    description: 'Mino is the first personal app I took from idea to App Store release. I chose a to-do list as the practice topic because it covers common iOS app flows such as data management, reminders, and sync. I handled UI design, SwiftUI development, task data, iCloud sync, and local notifications, using the project to build a complete iOS development and release workflow.',
+    subtitle: 'Personal Practice Release | First End-to-End Published iOS App',
+    description: 'My first iOS app taken independently from concept to App Store release. Paired a calm Morandi visual palette with seamless cross-device cloud sync and 10 flexible recurring reminder rules to master the full native iOS product cycle.',
     techStack: ['SwiftUI', 'iCloud', 'Local Notifications', 'App Store', 'Self-initiated']
   },
   mish: {
     title: 'Mish Reading Notes',
-    subtitle: 'Personal Project | Flutter Reading Tracker & Book Management App',
-    description: 'Mish started from the idea of a minimalist bookshelf, aiming to keep reading records, notes, and book discovery lightweight and unobtrusive. I built the cross-platform UI and feature structure with Flutter, integrating Google Books API, Firebase sync, reading statistics, seven languages, and subscriptions. It was also my first Flutter project and gave me hands-on experience with RevenueCat and App Store review.',
-    techStack: ['Flutter', 'Firebase', 'Google Books API', 'RevenueCat', 'Provider', '7 Languages', 'Self-initiated']
+    subtitle: 'Personal Project | Calm 7-Language Reading Shelf App',
+    description: 'Designed as a quiet, distraction-free bookshelf that lets readers start logging books and notes before creating an account, then merges everything smoothly to the cloud once signed in. Expanded in 2026 with Japanese book sources and faster bookshelf loading based on reader feedback.',
+    techStack: ['Flutter', 'Firebase', 'Google Books API', 'JP Book Sources', 'RevenueCat', '7 Languages']
   },
   pickup: {
     title: 'Pickup',
-    subtitle: 'Personal Project | SwiftUI Package Tracking App',
-    description: 'Pickup started from the friction of checking multiple logistics websites after online shopping. Built with SwiftUI and Firebase, the app integrates AI screenshot recognition, shipment lookup, push notifications, widgets, analytics dashboards, and StoreKit 2 subscriptions so pending packages can be managed in one place. It has reached 2,000+ first-time downloads, 3,000+ users, and 4,000+ tracked packages.',
-    techStack: ['SwiftUI', 'Firebase', 'Gemini AI', 'SwiftData', 'WidgetKit', 'StoreKit 2', 'Self-initiated'],
+    subtitle: 'Personal Project | One-Stop Package Tracker for Taiwan Shoppers',
+    description: 'Built to eliminate jumping across carrier websites after online shopping. Designed, built, and iterated independently through v2.3.x—combining screenshot import, timely store-arrival alerts, and Dynamic Island pickup cards to serve 5,600+ users and 7,300+ tracked packages (metrics above synced live).',
+    techStack: ['SwiftUI', 'Firebase Functions', 'SwiftData', 'Gemini AI', 'WidgetKit', 'Live Activity', 'StoreKit 2'],
     metrics: [
-      { value: '2,000+', label: 'First Downloads' },
-      { value: '3,000+', label: 'Users' },
-      { value: '4,000+', label: 'Tracked Packages' }
+      { value: '5,600+', label: 'Users', liveKey: 'pickupUsers' },
+      { value: '7,300+', label: 'Tracked Packages', liveKey: 'pickupPackages' }
     ]
   },
   findtoilets: {
     title: 'FindToilets',
-    subtitle: 'Personal Project | Taiwan Public Restroom Map App',
-    description: 'FindToilets came from the inconvenience of needing a restroom outdoors and not knowing where to go. I built it as a dedicated Taiwan public restroom map app using SwiftUI, MapKit, and CloudKit, integrating public data, place grouping, floor parsing, dynamic annotation management, and community ratings so users can find nearby usable restrooms faster. It is currently published on the App Store.',
-    techStack: ['SwiftUI', 'MapKit', 'CloudKit', 'CoreLocation']
+    subtitle: 'Personal Project | Offline-Ready Taiwan Public Restroom Map',
+    description: 'Created to relieve the stress of finding a clean, open restroom while out in Taiwan—putting 12,000+ public locations into a fast offline map. Migrated data sources in 2026 to add operating hours, accessible/family filters, and a no-install companion web map requested by users.',
+    techStack: ['SwiftUI', 'MapKit', 'CloudKit', 'Offline Cache', '4 Languages', 'Data Migration']
   },
   spostats: {
     title: 'spo.stats for Spotify',
-    subtitle: 'Personal Project | Spotify Listening Stats & Charts App',
-    description: 'spo.stats came from my desire to track Spotify listening changes more intuitively, turning song, artist, and album rankings into a chart-driven app. I built ranking trend charts with native SwiftUI drawing, Spotify API authorization, history tracking, CloudKit cross-device sync, and chart animation. The project is published on the App Store, though Spotify API quota policy currently positions it as a personal-use tool.',
+    subtitle: 'Personal Practice Release | Visual Listening-Trend Charts for Spotify',
+    description: 'Built because dry ranking lists never showed how my music taste shifts over time—turning Spotify history into interactive custom charts synced across Apple devices. Approved and shipped on the App Store, currently kept as a personal-use tool due to Spotify API developer quota limits.',
     techStack: ['SwiftUI', 'Spotify API', 'OAuth 2.0 PKCE', 'CloudKit', 'Self-initiated']
   },
   soulfeed: {
     title: 'SoulFeed',
-    subtitle: 'Practice Project | Flutter AI Character Feed MVP',
-    description: 'SoulFeed experiments with packaging AI replies as social-style comments instead of a single chatbot answer. After users enter one thing they did today, multiple AI characters respond with comments, scores, and follow-up conversations. I built the interface, character prompts, login, history, Firebase sync, and Gemini / DeepSeek integrations in Flutter. It is currently a practice project and has not been released.',
+    subtitle: 'Experimental Prototype | Social-Style Feed Powered by 5 Distinct AI Personas',
+    description: 'Reimagined AI chat as a playful inner social feed: post one moment from your day and get tailored scores, banter, and follow-up replies from five sharply different characters, with guest-first onboarding and optional cloud sync. Currently an unreleased prototype.',
     techStack: ['Flutter', 'Gemini AI', 'DeepSeek', 'Firebase', 'Third-party Login', 'Self-initiated']
+  },
+  'smart-kiosk': {
+    title: 'Multi-Venue Smart Kiosk & Visual CMS',
+    subtitle: 'Venue Subsystem | Standing Touch UX × Visual Layout Admin UI/UX',
+    description: 'A 43-inch vertical interactive kiosk and drag-and-drop CMS built for multiple physical venues. My main effort centered on deciding what visitors need to see on a tall screen and crafting a foolproof visual editor so non-technical venue staff can update layouts and pair screens in 30 seconds across two live venues—turning existing company AI and sensor services into clear everyday interfaces.',
+    techStack: ['Kotlin / Compose', 'Admin UI/UX', 'WYSIWYG Layout', '6-Digit Pairing & OTA', 'AI / Sensor API UI', '11 Unit Test Suites'],
+    metrics: [
+      { value: '2 Venues', label: 'Live Deployments' },
+      { value: 'v1.63', label: 'Shared App' },
+      { value: '11 Suites', label: 'Core Logic Tests' }
+    ]
+  },
+  'kebbi-poc': {
+    title: 'Service Robot Voice & AI Hardware POC',
+    subtitle: 'Hardware Exploration | End-to-End Voice, Expression & AI Feasibility',
+    description: 'Before committing full engineering resources, I validated live voice chat, facial expressions, and LED feedback on a physical service robot, built a diagnostic helper to speed up testing, and documented 11 undocumented vendor limitations so the team could assess real deployment risks.',
+    techStack: ['Android 15 / Java', 'NuwaSDK', 'AI Streaming', 'ADB Probe Tool']
+  },
+  'ai-prototypes': {
+    title: 'Interactive AI Product Prototypes',
+    subtitle: 'UI/UX & Prototyping | Enterprise AI Consoles & Voice Guide PWA',
+    description: 'Built clickable prototypes before production engineering so clients and teammates could experience flows early—covering a 16-page AI workbench, 14-page operations dashboard, 4K promo motion assets (production frontend led by teammate), and a bilingual voice-first cultural park guide.',
+    techStack: ['HTML / CSS / JS', 'Chart.js', 'Voice Guide PWA', 'Remotion 4K']
   }
 };
 
@@ -284,6 +323,9 @@ function loadProjectDetail(slug: string, lang: Language = 'zh-TW'): ProjectDetai
     ...txtLinks
   };
 
+  const resolvedCover = findProjectImage(folder, 'cover') ?? `${base}/documents/projects/${folder}/cover.png`;
+  const resolvedDetail = findProjectImage(folder, 'detailcover') ?? `${base}/documents/projects/${folder}/detailcover.png`;
+
   return {
     slug: meta.slug,
     title: meta.title,
@@ -291,8 +333,8 @@ function loadProjectDetail(slug: string, lang: Language = 'zh-TW'): ProjectDetai
     description: meta.description,
     categories: meta.categories,
     techStack: meta.techStack,
-    coverImage: `${base}/documents/projects/${folder}/cover.png`,
-    detailImage: `${base}/documents/projects/${folder}/detailcover.png`,
+    coverImage: resolvedCover,
+    detailImage: resolvedDetail,
     links,
     background,
     highlights,

@@ -1,0 +1,19 @@
+Challenge & Solution #1: Undocumented SDK Behavior & System-Wide Unity Overlay
+
+**Situation:**Integrating NuwaSDK AAR on Android 15 required resizing the embedded robot face and testing Chinese speech output.
+
+**Challenge:**Kebbi 3 lacks standard Android TTS/STT and official docs claimed English-only for the global SKU; moreover, Nuwa's Unity face is a **system-wide overlay shared with the launcher**—leaving it shrunken on exit persisted onto the home screen, and immediate `playFaceAnimationDefault()` calls reset `mouthOn()`.
+
+**Solution:**Isolated behaviors via `FaceProbeActivity`, empirically proving Chinese TTS works on SKU 100WW; enforced full-screen 1024:600 restoration plus `hideUnity()` in `onPause()`, and introduced a ~400ms delay before triggering mouth lip-sync.
+
+**Result:**Eliminated launcher face corruption and restored reliable lip-sync across mode switches.
+
+Challenge & Solution #2: TTS Callback Race Conditions & Unreported Subtitle Insets
+
+**Situation:**During multi-turn replies, speaking state occasionally exited prematurely while system subtitles covered bottom UI controls.
+
+**Challenge:**`onTTSComplete` fired for previously queued utterances; additionally, Nuwa's ~52dp floating TTS subtitle bar is unreported in Android window insets and the device has no hardware Back button.
+
+**Solution:**Gated completion behind observing `onSpeakState(START/SPEAKING)` for the active turn, reserved explicit bottom safe margins, and added dedicated on-screen navigation/keyboard controls.
+
+**Result:**Verified the complete E2E pipeline on physical hardware while transparently documenting that live human-voice ASR accuracy in noisy rooms remained pending field tests.

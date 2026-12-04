@@ -1,0 +1,23 @@
+Highlight 1: Operator-First Fleet Overview UI/UX
+
+Designed for fast daily monitoring by venue staff, listing every 43-inch kiosk and browser display with ##live layout thumbnails, online indicators, screen dimensions, and version update cues##, backed by 30-second auto-refresh and one-click batch screen switching.
+
+Highlight 2: WYSIWYG Standing-Kiosk Visual Workspace
+
+The core UX centerpiece: a scaled 43-inch standing kiosk frame on the left (switchable across Frameless / Kiosk / Tablet / Phone / Web) paired with a contextual cell inspector on the right—offering ##directional cell splitting (up to 12 tiles), snapping dividers with pixel callouts, image carousels, sub-page trays, and undo toasts## synced in seconds.
+
+Highlight 3: Foolproof Device Settings, Sleep Schedules & Diff Confirmations
+
+Consolidates AI service connection status, cross-midnight sleep schedules (e.g., 18:00–09:05), management PIN, and idle return timeouts (30s–1h), with live parity checks against shared settings and an ##explicit field-by-field diff confirmation## before overwriting any kiosk.
+
+Highlight 4: Shared Multi-Device Layout Templates & Role Governance
+
+Enables "design once, apply to many" workflows with ##reusable shared layouts and setting templates##, tracking applied device counts and content drift alongside Admin vs. Operator RBAC and a 30-day activity notification feed.
+
+Highlight 5: 43-Inch Display Information Hierarchy & Existing AI API UX
+
+Structured walk-up vertical information layouts (marquees, animated weather skies, poster carousels, and tap affordances), while **integrating the company's existing AI chat API** into a ##standing-friendly native voice/touch interface (18ms buffered SSE streaming, speech input, TTS readout, and 90s idle reset)##.
+
+Highlight 6: Frictionless 6-Digit Pairing & Visitor-Friendly Sensor Cards
+
+Replaced error-prone manual URL/key entry with ##6-digit time-limited pairing## so both venues share one APK without rebuilds; **integrated existing venue sensor APIs** and translated raw telemetry into glanceable comfort-level cards (verified by 11 unit test suites).

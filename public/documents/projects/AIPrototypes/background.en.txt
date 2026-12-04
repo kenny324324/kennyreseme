@@ -1,0 +1,3 @@
+Before engineering begins on complex multi-tenant AI platforms or public voice kiosks, static slides and mockups rarely show how permissions, tuning controls, or live voice interactions actually feel.
+
+To align clients and teammates early, I independently built **browser-ready clickable prototypes** covering an enterprise AI admin console, an agent workbench, and a cultural-park voice guide—paired with 4K motion demos for pitches and product reviews. (*Note: the production enterprise frontend was led by a frontend engineering teammate.*)

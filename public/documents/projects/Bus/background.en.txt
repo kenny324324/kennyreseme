@@ -1,5 +1,5 @@
-WowBus 2.0 was a redesign project commissioned by the bus authority to modernize the existing app with a new visual style and map-based route recruitment features.
+WowBus 2.0 was a transit ticketing app redesign commissioned by the bus authority. In the older version, commuters had to dig for their active tickets and guess pickup stops from text lists when requesting new routes.
 
-During the kickoff, we reviewed the pain points of the old system and proposed improvements: clearer ticket information on the home screen, redesigned route display logic with dynamic loading, better cross-city route recruitment flows, improved booking screens, clearer error messages, and stronger account security through two-factor authentication and biometric login.
+Starting from those everyday commuter pain points, we refreshed the visual hierarchy so tickets and announcements are immediately scannable, added **map-based stop selection** to simplify cross-city route recruitment, clarified booking steps and error feedback, and strengthened account sign-in security.
 
-The redesign improved system stability and the overall user experience while addressing the core issues of the previous version.
+I owned the **app-side UI/UX redesign proposal and cross-platform implementation**, aligning data flows and arrival alerts with backend engineers to ship on both the App Store and Google Play.

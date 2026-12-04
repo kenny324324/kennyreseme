@@ -1,5 +1,3 @@
-Mino is my first independently completed personal side project successfully published on the App Store. I handled the entire process myself, from **UI design** and **implementation** to **release**.
+Mino was my first personal iOS app taken all the way from sketch to App Store release—independently handling visual design, interaction flows, engineering, and store review.
 
-The project began from wanting to learn Apple's native development stack. Since I use Apple devices, I wanted to understand the iOS ecosystem through **SwiftUI**. I chose a to-do list because it covers common app fundamentals such as **data persistence**, **push notifications**, and **iCloud sync**.
-
-The full project took about **two months**, starting from learning SwiftUI from scratch and gradually building a complete iOS development workflow.
+I chose a daily to-do list deliberately: simple on the surface, yet rich with real-world essentials like clean visual organization, cross-device sync, and flexible recurring reminders. Completed and shipped over roughly **two months**, it established the foundation for my later published apps.

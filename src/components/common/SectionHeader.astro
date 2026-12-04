@@ -8,10 +8,15 @@ interface Props {
   /** Draw the black top rule. Sections with a sticky left column put the
       rule on their grid wrapper instead, so it spans both columns. */
   rule?: boolean;
+  /** 'lg' = homepage sections, 'md' = sections inside a project page */
+  size?: 'lg' | 'md';
   class?: string;
 }
 
-const { title, eyebrow, index, description, rule = true, class: className } = Astro.props;
+const { title, eyebrow, index, description, rule = true, size = 'lg', class: className } = Astro.props;
+const titleSize = size === 'md'
+  ? 'mt-4 text-[30px] md:text-[40px]'
+  : 'mt-6 text-[44px] md:text-[56px]';
 ---
 
 <!-- Every section opens the same way: rule → label → title, all on the
@@ -20,7 +25,7 @@ const { title, eyebrow, index, description, rule = true, class: className } = As
   <p class="flex items-baseline gap-3 text-[14px] font-[510] leading-[1.5] text-fg-3">
     {index && <span class="font-mono text-[13px] text-primary">{index}</span>}{eyebrow}
   </p>
-  <h2 class="mt-6 text-[44px] md:text-[56px] font-[600] text-fg leading-[1.05] tracking-display">{title}</h2>
+  <h2 class:list={[titleSize, 'font-[600] text-fg leading-[1.05] tracking-display']}>{title}</h2>
   {description && (
     <p class="mt-5 text-[17px] leading-[1.65] text-fg-3 max-w-[30em]">{description}</p>
   )}

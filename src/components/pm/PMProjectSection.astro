@@ -11,13 +11,24 @@ const { lang = 'zh-TW' } = Astro.props;
 const text = ui[lang].pm;
 const pmProjects = getPMProjects(lang);
 const pmSupportProjects = getPMSupportProjects(lang);
+
+function formatLeadAndStrong(raw: string): string {
+  const escaped = raw
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+  const withStrong = escaped.replace(/\*\*(.*?)\*\*/g, '<strong class="text-fg font-[600]">$1</strong>');
+  const leadMatch = withStrong.match(/^([^：:]{2,64})([：:]\s*)(.+)$/);
+  if (!leadMatch) return withStrong;
+  return `<strong class="text-fg font-[600]">${leadMatch[1]}</strong>${leadMatch[2]}${leadMatch[3]}`;
+}
 ---
 
 <section id="pm-projects" class="pm-projects py-24 bg-bg">
   <div class="w-full max-w-[1400px] mx-auto px-5 md:px-6">
     <div class="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-fg pt-4">
       <div class="col-span-12 lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-        <SectionHeader index="04" title={text.title} eyebrow={text.eyebrow} description={text.description} rule={false} />
+        <SectionHeader index="03" title={text.title} eyebrow={text.eyebrow} description={text.description} rule={false} />
       </div>
 
       <div class="col-span-12 lg:col-span-8">
@@ -40,13 +51,14 @@ const pmSupportProjects = getPMSupportProjects(lang);
                 <h3 class="text-[22px] md:text-[24px] font-[600] text-fg tracking-[-0.02em] leading-[1.25]">{project.title}</h3>
               </div>
 
-              <p class="text-fg-3 leading-[1.6] text-[16px] mb-5">{project.description}</p>
+              <p class="text-fg-2 leading-[1.65] text-[15.5px] mb-5">{project.description}</p>
 
-              <ul class="space-y-2 mb-5">
+              <ul class="space-y-2.5 mb-5">
                 {project.responsibilities.map((item) => (
-                  <li class="text-fg-3 leading-[1.6] text-[15px] pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.72em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-fg-5">
-                    {item}
-                  </li>
+                  <li
+                    class="text-fg-3 leading-[1.65] text-[14.5px] pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.72em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-fg-5"
+                    set:html={formatLeadAndStrong(item)}
+                  />
                 ))}
               </ul>
 
@@ -67,10 +79,15 @@ const pmSupportProjects = getPMSupportProjects(lang);
         <div class="mt-3 md:mt-6">
           <div class="surface-card p-6 md:p-7">
             <div>
-              <h3 class="text-[20px] font-[600] text-fg tracking-[-0.01em] mb-2">{text.supportTitle}</h3>
-              {pmSupportProjects.map((item) => (
-                <p class="text-fg-3 leading-[1.6] text-[16px]">{item}</p>
-              ))}
+              <h3 class="text-[20px] font-[600] text-fg tracking-[-0.01em] mb-3.5">{text.supportTitle}</h3>
+              <ul class="space-y-3">
+                {pmSupportProjects.map((item) => (
+                  <li
+                    class="text-fg-3 leading-[1.65] text-[15px] pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.72em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-fg-5"
+                    set:html={formatLeadAndStrong(item)}
+                  />
+                ))}
+              </ul>
             </div>
           </div>
         </div>

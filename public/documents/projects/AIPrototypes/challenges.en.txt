@@ -1,0 +1,19 @@
+Challenge & Solution #1: Maintaining Consistency Across 30 Zero-Build Prototype Pages
+
+**Situation:**Needed rapid, clickable 14–16 page prototypes for complex AI consoles ahead of production frontend builds.
+
+**Challenge:**Copy-pasting static HTML causes severe drift whenever navigation or tokens change; Live Server WebSocket injection also corrupted inline SVG partials during local review.
+
+**Solution:**Centralized semantic tokens in a shared `app.css`, factored out reusable vanilla JS modules (`sidebar.js` with `localStorage` state, `slider.js`, `dropdown.js`, partial loader), and standardized local serving on `python3 -m http.server`.
+
+**Result:**Delivered production-grade clickable prototypes quickly without build overhead, minimizing spec misunderstandings with stakeholders and production frontend engineers.
+
+Challenge & Solution #2: Public Voice-Kiosk Ergonomics & PWA Cache Freshness
+
+**Situation:**Cultural park visitors of all ages are reluctant to type on public kiosks, while deployed PWAs risk serving stale cached UI.
+
+**Challenge:**Needed effortless voice onboarding, synchronized multilingual ASR/TTS, and reliable UI updates on shared devices.
+
+**Solution:**Iterated from modal overlays to direct conversational transcription, synchronized UI/ASR/TTS locales, switched Service Worker caching to Network-First with versioned cache keys, and additionally built a tokenized **Remotion 4 + TypeScript** motion pipeline rendering 4 distinct 4K promo styles.
+
+**Result:**Established a reusable interactive prototyping and motion validation workflow across AI products.

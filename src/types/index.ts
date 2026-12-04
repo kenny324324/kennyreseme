@@ -67,17 +67,19 @@ export interface ProjectFrontmatter {
 
 export interface Skill {
   name: string;
+  sub?: string;
   icon: string;
   iconColor: string;
-  description: string;
+  description?: string;
   proof?: string[];
   /** Simple Icons slug (e.g. 'flutter', 'dotnet'). When set, renders brand SVG from cdn.simpleicons.org instead of Font Awesome. */
   brand?: string;
 }
 
-export interface SkillCategory {
+export interface SkillPillar {
   title: string;
-  skills: Skill[];
+  summary: string;
+  tags: string[];
 }
 
 // ========== 經歷相關型別 ==========

@@ -1,11 +1,11 @@
-Highlight 1: Rich Chart-Based Statistics
+Highlight 1: Interactive Trend Charts Instead of Dry Lists
 
-##Chart visualization## is the app's main differentiator. All charts are drawn manually with SwiftUI Path instead of third-party chart libraries. The home screen shows Top 5 ranking trends over seven days, and detail pages provide ranking line charts and appearance-count bar charts.
+Puts ##visual storytelling## front and center: the home chart plots 7-day rank movements for your Top 5 songs with tap-to-focus album covers, while song, artist, and album pages show custom line and bar charts—even using dashed lines when a track dips off the chart.
 
-Highlight 2: Ranking History Tracking and Cross-Device Sync
+Highlight 2: 7-Day Ranking History Synced Across Devices
 
-The app records Top 50 song ranking snapshots at least once per hour and keeps seven days of history. Each song is marked as rising, falling, new, or unchanged, with CloudKit syncing the history across Apple devices.
+Captures hourly Top 50 snapshots to tag tracks as rising, falling, new, or steady, bringing history to life with smooth line-drawing animations and cross-device cloud sync.
 
-Highlight 3: Multi-Dimensional Listening Analysis
+Highlight 3: Multi-Timeframe Song, Artist & Album Insights
 
-Song detail pages include Info and Stats tabs, showing seven-day ranking trends and four statistic cards for 4-week, 6-month, all-time ranking, and recent-play appearance count. Artist and album pages also include interactive statistics.
+Detail pages pair Info and Stats tabs with ##four timeframe cards## (4-week, 6-month, all-time rank, and recent-play frequency). Tapping artist or album cards expands the exact tracks driving their chart share.

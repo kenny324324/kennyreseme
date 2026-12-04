@@ -10,6 +10,12 @@ interface Props {
 const { lang = 'zh-TW' } = Astro.props;
 const text = ui[lang].experience;
 const experiences = getExperiences(lang);
+
+function splitLeadIn(text: string): { lead: string; separator: string; rest: string } | null {
+  const match = text.match(/^([^：:]{2,64})([：:]\s*)(.+)$/);
+  if (!match) return null;
+  return { lead: match[1], separator: match[2], rest: match[3] };
+}
 ---
 
 <section id="experience" class="experience py-24 bg-bg">
@@ -33,15 +39,24 @@ const experiences = getExperiences(lang);
             <p class="text-primary font-[590] text-[15px] mb-4 tracking-[-0.01em]">{exp.company}</p>
 
             <!-- 描述 -->
-            <p class="text-fg-3 leading-[1.65] mb-5 text-[17px]">{exp.description}</p>
+            <p class="text-fg-2 leading-[1.65] mb-5 text-[17px]">{exp.description}</p>
 
-            <!-- 成就列表 -->
-            <ul class="space-y-2 mb-6">
-              {exp.achievements.map((achievement) => (
-                <li class="text-fg-3 leading-[1.65] text-[16px] pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.72em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-fg-5">
-                  {achievement}
-                </li>
-              ))}
+            <!-- 成就列表：深黑開頭錨點 × 柔灰說明 -->
+            <ul class="space-y-3 mb-6">
+              {exp.achievements.map((achievement) => {
+                const parts = splitLeadIn(achievement);
+                return (
+                  <li class="text-fg-3 leading-[1.7] text-[16px] pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.72em] before:w-1.5 before:h-1.5 before:rounded-full before:bg-fg-5">
+                    {parts ? (
+                      <>
+                        <strong class="text-fg font-[600]">{parts.lead}</strong>{parts.separator}{parts.rest}
+                      </>
+                    ) : (
+                      achievement
+                    )}
+                  </li>
+                );
+              })}
             </ul>
 
             <!-- Tech tags -->

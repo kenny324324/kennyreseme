@@ -1,0 +1,5 @@
+Reflection & Takeaways
+
+**Clickable Prototypes Beat Ambiguous Specs:**In interaction-heavy AI products, live zero-build prototypes align clients and production frontend teammates far faster than static decks.
+
+**Clear Team Boundaries Maximize Impact:**Framing prototypes as a decision-acceleration layer alongside teammate-led production builds makes cross-functional handoffs smooth and transparent.

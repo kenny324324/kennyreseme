@@ -1,11 +1,15 @@
-Highlight 1: Interactive Map and Smart Annotation Management
+Highlight 1: Smooth Clustered Map Across 12,000+ Locations
 
-MapKit powers an interactive restroom map with live location and nearby restroom lookup. To handle thousands of markers, I implemented ##dynamic annotation clustering## that switches between clustered and individual markers based on zoom level, with debounce logic to keep map interaction smooth.
+Opens straight to nearby restrooms around your location. ##Zoom-aware clustering## automatically groups dense areas when zoomed out and expands individual pins as you zoom in, keeping panning and zooming smooth.
 
-Highlight 2: Smart Place Grouping and Floor Parsing
+Highlight 2: Clean Building Grouping & Floor Labels
 
-Government data can contain multiple restroom records for the same place. I built a ##smart grouping algorithm## that first groups by exact address, then merges records within 20 meters to account for GPS error. Floor labels such as B2, B1, 1F, and 2F are parsed automatically.
+Raw public datasets often split one mall or train station into a dozen overlapping entries. ##Automatic place grouping and floor parsing## merge nearby duplicates into one clear pin showing exact floors (B2, B1, 1F, 2F) at a glance.
 
-Highlight 3: Community Ratings and Reviews
+Highlight 3: Community Cleanliness Ratings & Reviews
 
-CloudKit powers public community features where users can leave ##star ratings, cleanliness ratings, and written reviews##. Public iCloud sync lets users help each other identify better restrooms.
+Users can leave ##star ratings, cleanliness scores, and quick notes## that sync publicly, helping everyone avoid poorly maintained restrooms and spot reliable ones faster.
+
+Highlight 4: Offline Lookup, 4 Languages & 2026 Hours Upgrade
+
+With **12,000+ records** stored on-device, lookup still works inside basements, MRT corridors, or mountain trails without reception. The 2026 update added ##24-hour estimates, operating hours, accessible/family filters##, and four languages for both locals and travelers.

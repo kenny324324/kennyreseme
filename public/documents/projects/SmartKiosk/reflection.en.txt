@@ -1,0 +1,7 @@
+Reflection & Takeaways
+
+**Hiding operational complexity behind effortless UI/UX:**My biggest takeaway was how much harder it is to make a tool genuinely approachable for non-technical venue staff than simply shipping features. Every detail—the standing kiosk preview frame, pixel callouts while dragging dividers, undo toasts, and 6-digit pairing replacing manual key entry—came directly from eliminating real-world operational friction.
+
+**The value of translating APIs into intuitive human interfaces:**Even when the AI engine and environmental sensor backend are existing API services, the final mile—making a 43-inch vertical display legible in 3 seconds, signaling what is tappable, preventing keyboard occlusion, and keeping cross-environment API calls resilient—is what determines whether visitors actually enjoy using it.
+
+**Connecting design craft through to production delivery:**Growing this subsystem from a standalone prototype to a shared multi-venue Android client, visual web CMS, 11 unit test suites, zero-DB screenshot tooling, and a 38-page operator manual reinforced my strength in bridging UI/UX product thinking directly into real mobile and front-end engineering.

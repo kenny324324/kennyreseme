@@ -7,3 +7,5 @@ Reflection & Takeaways
 **Data and map performance experience:**Handling government data issues and map marker performance gave me real map-app development experience that cannot be learned from tutorials alone.
 
 **Iterating from feedback:**After launch, user feedback helped me prioritize improvements based on real needs rather than only my own assumptions.
+
+**Shipping a web map directly from user feedback:**After a user asked for a browser version without needing to install an app, I built a companion Leaflet web map and regional guide pages powered by the same 12,866-location dataset—reinforcing the habit of turning real user feedback into shipped iterations.

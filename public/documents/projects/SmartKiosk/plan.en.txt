@@ -1,0 +1,15 @@
+Design Process|Figma
+
+**Information hierarchy & standing touch ergonomics:**Public 43-inch vertical kiosks serve brief walk-up interactions by first-time visitors. I focused heavily on what belongs on screen—structuring scrolling announcements, live weather skies, photo carousels (with blur-fill edge blending for mismatched ratios), venue info cards, and AI guidance entry points. I designed 4 tap-affordance styles (corner badge, glow border, animated button, none) so visitors immediately recognize interactive tiles, paired with 90-second automatic idle return.
+
+**Simple, foolproof layout authoring & admin UI/UX (BoardUI workspace):**The largest design effort went into making remote publishing effortless for non-technical venue staff: a split workspace pairing a scaled 43-inch standing kiosk preview on the left (switchable across Kiosk / Tablet / Phone / Web) with a contextual cell inspector on the right. Dragging dividers snaps to 1/2, 1/3, and 1/4 while displaying exact pixel sizes, complemented by drag-to-swap tiles, a sub-page tray, undo toasts after deletions, and instant shortcut publishing.
+
+**Frictionless onboarding & cross-brand consistency:**Replaced error-prone manual URL/key entry with 6-digit time-limited pairing; added shared templates with explicit before/after diff confirmation dialogs before overwriting device settings; and built an OKLCH contrast-safe theme system so changing one accent color updates both the CMS and live displays consistently.
+
+Engineering Process|Technology
+
+**Kiosk display & layout engine (Kotlin / Jetpack Compose + Material 3):**Built a recursive layout tree `LayoutNode(Split / Cell)` supporting up to 12 nested cells per page, 8 pages per device, and hierarchical sub-pages, paired with DataStore persistence, Media3/ExoPlayer video loops, custom AVIF decoding, animated Canvas weather skies, and cross-midnight sleep scheduling.
+
+**Integrating existing AI & sensor APIs into visitor-friendly interfaces:**Both the AI conversation engine and venue telemetry backend were existing services provided by the company/partner; my focus was turning those APIs into smooth front-end interactions—wiring OkHttp SSE streaming with an 18ms typewriter buffer, standing-ergonomic keyboard handling (`imePadding()`), and voice/TTS toggles on the AI view, while translating raw sensor payloads into readable comfort-level cards (backed by 11 JUnit suites covering layout trees, scheduling, and display formulas).
+
+**Visual CMS & browser screen implementation (Node.js / Express / SQL Server):**Built the interactive workspace, fleet overview, long-polling instant publishing, RBAC, in-app OTA update channel, and browser `/play/` screen mode, plus in-memory template caching to eliminate disk I/O stalls and zero-DB mock screenshot tooling for UI QA and a 38-page operator manual.

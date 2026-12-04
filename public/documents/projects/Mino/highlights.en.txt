@@ -1,11 +1,11 @@
-Highlight 1: Morandi-Inspired UI Design
+Highlight 1: Calm Morandi Palette & Progress Dashboard
 
-The interface uses a ##Morandi color palette## with 11 soft, low-saturation colors to create a warm visual experience. The dashboard uses **stat capsules** for today's tasks, scheduled tasks, and completed counts, plus **progress rings** for list completion. A frosted-glass floating button adds depth to the interface.
+Built around 11 soft ##Morandi tones## to keep task lists calm rather than overwhelming. Summary capsules highlight today's, scheduled, and completed counts alongside completion rings for every list.
 
-Highlight 2: iCloud Sync and Data Migration
+Highlight 2: Seamless Apple Cross-Device Sync
 
-The app uses **CloudKit** and **SwiftData** for cross-device sync. After enabling iCloud sync, tasks can be synchronized across Apple devices. A migration flow moves data from the early UserDefaults storage approach into SwiftData without losing existing data.
+Tasks stay automatically updated across Apple devices once cloud sync is turned on, with transparent sync status indicators and safe data migration so older tasks carry over intact during app upgrades.
 
-Highlight 3: Flexible Smart Reminder System
+Highlight 3: 10 Flexible Recurring Reminder Schedules
 
-The reminder system supports **10 repeat rules**, including daily, weekly, workdays, biweekly, and quarterly schedules. For unsupported non-standard cycles, the app calculates future trigger dates and creates multiple local notification requests.
+Supports **10 real-world repeat patterns**—including workdays, biweekly, and quarterly cycles—automatically scheduling future local alerts even for intervals not natively provided by the system.

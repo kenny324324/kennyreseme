@@ -1,19 +1,19 @@
-Highlight 1: Five AI Character Comment System
+Highlight 1: Five Distinct Character Reactions & Scores
 
-After users enter one thing they did today, the app asks five characters to provide comments and scores. Each character has a speaking style, scoring range, and emotional role, so the output feels like a thread of different reactions rather than one generic answer.
+Enter one moment from your day and watch five sharply differentiated personas weigh in with tailored comments and scores—feeling like a lively group of friends rather than a single generic answer.
 
-Highlight 2: Social-Feed-Like Interaction
+Highlight 2: Playful Social-Feed Experience
 
-The UI uses post cards, character avatars, floating tabs, and result cards, making the flow feel like posting a life update instead of filling out a form. This supports SoulFeed's "inner feed" concept.
+Post cards, character avatars, and result summaries replace stiff forms or chat boxes, making quick daily check-ins feel light and inviting.
 
-Highlight 3: Replying to Characters
+Highlight 3: Contextual Follow-Up Replies
 
-Each character can receive follow-up replies. The app preserves the original event, initial comment, and subsequent conversation so replies continue from the previous context.
+Users can reply directly to any character's comment to keep the banter going, with context from both the original post and earlier turns preserved seamlessly.
 
-Highlight 4: Guest Mode and Cloud History After Login
+Highlight 4: Try Immediately as a Guest, Sync When Ready
 
-Guest records are saved locally first. After login, records can sync to the user's cloud account, allowing people to try the app before committing to an account.
+First-time users can post right away with local storage and optionally sign in later to sync their history to the cloud—removing upfront account friction.
 
-Highlight 5: Multiple AI Models and Fallbacks
+Highlight 5: Multi-Model Resilience & Friendly Fallbacks
 
-The project integrates Gemini and DeepSeek and keeps model-switching logic. If AI output fails or returns unstable formatting, the app provides fallback comments so users do not hit a broken flow.
+When one AI backend hiccups or returns malformed output, graceful in-character fallbacks keep the mood intact instead of showing raw error screens.

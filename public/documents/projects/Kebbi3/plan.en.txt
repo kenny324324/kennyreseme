@@ -1,0 +1,9 @@
+Design Process|Technology
+
+**Dual-Mode Interaction:**Designed a default Face mode (head-tap / voice) alongside a Kiosk Chat mode with history and suggestion chips, accounting for unreported subtitle overlays and missing Back controls.
+
+Engineering Process|Technology
+
+**Native Hardware Integration:**Integrated NuwaSDK AAR and JustAI SSE APIs using **Android Studio / Java / Gradle**.
+
+**Probe-Driven Discovery:**Built `FaceProbeActivity` first to isolate hardware constraints before full integration and team handover documentation.

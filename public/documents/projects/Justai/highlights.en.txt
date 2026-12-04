@@ -1,7 +1,7 @@
-Highlight 1: Dynamic Text Display Effect
+Highlight 1: Progressive Streaming Replies for Natural Pacing
 
-To make AI conversations feel more alive, the app uses a progressive text animation where AI replies appear character by character instead of showing instantly.
+Instead of abruptly flashing a full wall of text, replies animate smoothly character by character at a comfortable reading pace—making long answers easier to follow and more conversational.
 
-Highlight 2: Voice Interaction
+Highlight 2: Voice Input for Effortless Mobile Queries
 
-The app integrates voice input and speech-to-text conversion so users can interact with the AI system in a more natural mobile flow.
+Because typing detailed questions on a phone is tedious, integrated speech-to-text input lets users speak naturally and get quick answers in a mobile-friendly flow.

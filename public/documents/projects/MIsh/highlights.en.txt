@@ -1,11 +1,15 @@
-Highlight 1: Google Books API Search and Management
+Highlight 1: Effortless Book Search & Shelf Organization
 
-Mish integrates Google Books API and supports searches by ISBN, keyword, author, publisher, and category. It automatically loads covers, descriptions, and book details. Users can add books to their shelf and manage three reading states: ##to read, reading, and completed##.
+Skip tedious manual entry—search by title, author, publisher, or ISBN to pull in covers and descriptions automatically, and track every title across ##To Read, Reading, and Completed##.
 
-Highlight 2: Reading Statistics and Pomodoro Timer
+Highlight 2: Calm Focus Timer & Reading Habit Stats
 
-The built-in timer records reading sessions and summarizes ##daily, weekly, monthly, and yearly## reading minutes. Reading goal settings help users track habits and build motivation through data.
+A built-in Pomodoro timer logs each session effortlessly into ##daily, weekly, monthly, and yearly## reading totals alongside personal goals, helping build lasting reading momentum without social pressure.
 
-Highlight 3: Seven Languages and Regional Support
+Highlight 3: 7 Languages & Local Bookstore Links
 
-The app supports Traditional Chinese, English, Japanese, Korean, Simplified Chinese, German, and French. It also recommends ##local bookstore purchase links## based on user region, covering Taiwan, the United States, Japan, Korea, Germany, France, and more.
+Localized in Traditional Chinese, English, Japanese, Korean, Simplified Chinese, German, and French—automatically surfacing ##regional bookstore links## tailored to each reader's locale.
+
+Highlight 4: 2026 Japanese Book Sources & Faster Bookshelves
+
+After hearing that Japanese titles were harder to match, I added **Japanese book metadata sources** in 2026, refined matching accuracy, and sped up bookshelf loading and guest-to-account cloud merging.

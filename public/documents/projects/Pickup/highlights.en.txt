@@ -1,23 +1,27 @@
-Highlight 1: AI Screenshot Recognition for Package Creation
+Highlight 1: One-Screenshot Import Instead of Typing Tracking Numbers
 
-The app integrates **Google Gemini 2.5 Flash** vision recognition. Users can upload an order screenshot, and the app extracts ##tracking number, carrier, pickup location, pickup code, product name, and amount## to reduce manual entry.
+Drop in an order screenshot and Pickup automatically pulls out the ##tracking number, carrier, pickup store, pickup code, item name, and price##—removing the friction of copying long codes back and forth.
 
-Highlight 2: PRO Subscription Features
+Highlight 2: Sustainable Free + PRO Subscription Model
 
-Using **StoreKit 2**, Pickup supports monthly, yearly, and lifetime purchase options. Pro users unlock ##unlimited package tracking, AI recognition, advanced analytics, theme colors, and medium/large widgets##.
+Everyone can track everyday convenience-store parcels and try AI import for free, while monthly, yearly, and lifetime PRO tiers unlock ##unlimited tracking, all 21 carriers, spending analytics, custom themes, and full widgets## to sustain long-term updates.
 
-Highlight 3: Personal Analytics Dashboard
+Highlight 3: Glanceable Personal Shopping Analytics
 
-The dashboard visualizes shopping behavior through charts for ##spending analysis, delivery speed, shopping platform distribution##, and other data so users can understand their purchasing habits.
+Turns delivery history into visual charts showing ##monthly spending, carrier delivery speeds, and platform breakdown## so shoppers can understand their own habits at a glance.
 
-Highlight 4: Real-Time Push Notification System
+Highlight 4: Timely Arrival Alerts Without Missing Deadlines
 
-Firebase Cloud Functions run scheduled server-side polling every 15 minutes. When package status changes, FCM push notifications are sent for shipping updates, store arrival, and daily pickup reminders.
+Because mobile apps get paused in the background, scheduled cloud polling checks updates every 15 minutes and pushes ##shipment updates, store arrival alerts, and daily pickup reminders## so parcels never expire unclaimed.
 
-Highlight 5: Package Detail Timeline
+Highlight 5: Clear Step-by-Step Shipment Timeline
 
-Package details are displayed as a ##timeline##, showing shipment, transfer, store arrival, and pickup states with clear timestamps and status labels.
+Translates raw carrier events into a clean ##visual timeline## from dispatch through store arrival and pickup, paired with quick archive, edit, and mark-collected actions.
 
-Highlight 6: Home Screen Widgets
+Highlight 6: Home & Lock Screen Widgets at a Glance
 
-WidgetKit widgets let users see package status without opening the app. Small, medium, and large widget sizes are supported, with App Groups enabling shared data between the app and widgets.
+Supports ##small, medium, and large widgets plus quick-add shortcuts## so users check pending pickup counts and latest statuses right from the Home Screen without opening the app.
+
+Highlight 7: Multi-Package Dynamic Island Cards & Offline Lookup
+
+Pin arrived parcels to the Dynamic Island and Lock Screen before walking into the store; when multiple parcels arrive together, flip through ##pickup codes, store names, days left, and COD amounts## without unlocking—backed by offline caching when signal drops.

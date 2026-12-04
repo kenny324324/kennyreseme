@@ -391,6 +391,83 @@ const base = import.meta.env.BASE_URL;
       observer.observe(statsSection);
     }
 
+    // Sync live Pickup metrics from Firebase public stats endpoint (rounded down + "+").
+    // Keeps static fallback values on offline/error and caches in sessionStorage for 30 min.
+    const PICKUP_STATS_URL = 'https://asia-east1-packagetraker-e80b0.cloudfunctions.net/getPublicStats';
+    const PICKUP_STATS_CACHE_KEY = 'cv_pickup_public_stats_v1';
+    const PICKUP_STATS_TTL_MS = 30 * 60 * 1000;
+
+    function formatRoundedPlus(n: number): string | null {
+      if (!Number.isFinite(n) || n < 100) return null;
+      const step = n >= 1000 ? 100 : 10;
+      const rounded = Math.floor(n / step) * step;
+      return `${rounded.toLocaleString('en-US')}+`;
+    }
+
+    function applyPickupStats(stats: { totalUsers?: number; totalPackages?: number }) {
+      const usersText = typeof stats.totalUsers === 'number' ? formatRoundedPlus(stats.totalUsers) : null;
+      const pkgsText = typeof stats.totalPackages === 'number' ? formatRoundedPlus(stats.totalPackages) : null;
+      if (usersText) {
+        document.querySelectorAll<HTMLElement>('[data-live-metric="pickupUsers"]').forEach((el) => {
+          el.textContent = usersText;
+        });
+      }
+      if (pkgsText) {
+        document.querySelectorAll<HTMLElement>('[data-live-metric="pickupPackages"]').forEach((el) => {
+          el.textContent = pkgsText;
+        });
+      }
+    }
+
+    let pickupStatsPromise: Promise<{ totalUsers?: number; totalPackages?: number } | null> | null = null;
+
+    function fetchPickupStats(): Promise<{ totalUsers?: number; totalPackages?: number } | null> {
+      try {
+        const raw = sessionStorage.getItem(PICKUP_STATS_CACHE_KEY);
+        if (raw) {
+          const cached = JSON.parse(raw);
+          if (cached && typeof cached.ts === 'number' && Date.now() - cached.ts < PICKUP_STATS_TTL_MS && cached.data) {
+            return Promise.resolve(cached.data);
+          }
+        }
+      } catch {
+        // ignore storage errors
+      }
+
+      if (!pickupStatsPromise) {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+        pickupStatsPromise = fetch(PICKUP_STATS_URL, {
+          method: 'GET',
+          signal: controller?.signal,
+        })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (data && typeof data.totalUsers === 'number' && typeof data.totalPackages === 'number') {
+              try {
+                sessionStorage.setItem(PICKUP_STATS_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+              } catch {
+                // ignore storage errors
+              }
+              return data;
+            }
+            return null;
+          })
+          .catch(() => null)
+          .finally(() => {
+            if (timer) clearTimeout(timer);
+          });
+      }
+      return pickupStatsPromise;
+    }
+
+    function initPickupLiveMetrics() {
+      if (!document.querySelector('[data-live-metric]')) return;
+      fetchPickupStats().then((data) => {
+        if (data) applyPickupStats(data);
+      });
+    }
+
     // Initialize on DOM load and after every client-side navigation (View
     // Transitions). Both events can fire on the initial load, but each init
     // function is idempotent (see dataset guards above), so double-firing is
@@ -399,6 +476,7 @@ const base = import.meta.env.BASE_URL;
       initNavigation();
       initSmoothScrolling();
       initStatsAnimation();
+      initPickupLiveMetrics();
     }
     document.addEventListener('DOMContentLoaded', initAll);
     document.addEventListener('astro:page-load', initAll);

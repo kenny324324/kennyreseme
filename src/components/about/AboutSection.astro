@@ -26,6 +26,15 @@ const appProjectCount = getAppProjects(lang).length;
             {paragraph}
           </p>
         ))}
+
+        <ul class="mt-8 pt-6 border-t border-line flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] font-[510] text-fg-3 list-none p-0 m-0 max-w-[40em]">
+          {text.credentials.map((item, index) => (
+            <li class="inline-flex items-center gap-3">
+              {index > 0 && <span class="text-fg-5" aria-hidden="true">·</span>}
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <dl class="about-stats col-span-12 lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 md:gap-6 content-start">

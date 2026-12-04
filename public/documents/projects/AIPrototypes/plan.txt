@@ -1,0 +1,9 @@
+設計流程｜Figma
+
+**視覺與元件規範：**從設計系統 Token 出發，平衡溫暖閱讀底色與高密度數據表格可讀性；語音 Kiosk 則以傳統工藝朱紅、暖金與宣紙質感建立場域識別。
+
+開發流程｜技術
+
+**零建置互動原型：**以純 HTML5／CSS3／Vanilla JS＋Chart.js＋Web Speech API 實作 30+ 頁可點擊原型與 PWA。
+
+**程式化動效管線：**以 **Remotion 4 + React 19 + TypeScript** 抽離共用文案／色盤／鏡頭模組（`camera.ts`），輸出 1080p 與 4K 宣傳影片。

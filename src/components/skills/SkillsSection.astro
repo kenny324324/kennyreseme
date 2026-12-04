@@ -1,6 +1,6 @@
 ---
 import SectionHeader from '../common/SectionHeader.astro';
-import { getSkillCategories } from '../../data/skills';
+import { getSkillPillars } from '../../data/skills';
 import { ui, type Language } from '../../i18n';
 
 interface Props {
@@ -9,56 +9,43 @@ interface Props {
 
 const { lang = 'zh-TW' } = Astro.props;
 const text = ui[lang].skills;
-const skillCategories = getSkillCategories(lang);
+const pillars = getSkillPillars(lang);
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section id="skills" class="skills py-24 bg-bg relative">
   <div class="w-full max-w-[1400px] mx-auto px-5 md:px-6 relative z-10">
     <div class="grid grid-cols-12 gap-x-6 gap-y-12 border-t border-fg pt-4">
 
-      <!-- 左側：Sticky 標題 (1/3) -->
+      <!-- 左側：Sticky 標題 (4 欄) -->
       <div class="col-span-12 lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-        <SectionHeader index="02" title={text.title} eyebrow={text.eyebrow} description={text.description} rule={false} />
+        <SectionHeader index="04" title={text.title} eyebrow={text.eyebrow} description={text.description} rule={false} />
       </div>
 
-      <!-- 右側：技能分類 (2/3) -->
+      <!-- 右側：4 列精簡能力索引表 (8 欄) -->
       <div class="col-span-12 lg:col-span-8">
-        {skillCategories.map((category, catIndex) => (
-          <div class={catIndex < skillCategories.length - 1 ? 'mb-10' : ''}>
-            <h3 class="text-[14px] font-[510] text-fg-3 mb-4">{category.title}</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-6">
-              {category.skills.map((skill) => (
-                <div class="surface-card p-6 md:p-7 flex flex-col">
-                  <div class="w-10 h-10 rounded-[12px] bg-fill flex items-center justify-center flex-shrink-0">
-                    {skill.brand ? (
-                      <img
-                        src={`https://cdn.simpleicons.org/${skill.brand}/${skill.iconColor.replace('#', '')}`}
-                        alt={skill.name}
-                        class="w-5 h-5"
-                      />
-                    ) : (
-                      <i class={skill.icon} style={`color: ${skill.iconColor}; font-size: 18px;`}></i>
-                    )}
-                  </div>
-                  <h4 class="mt-5 text-[20px] font-[600] text-fg tracking-[-0.01em]">{skill.name}</h4>
-                  <p class="mt-2 text-[15px] text-fg-3 leading-[1.65]">{skill.description}</p>
-                  {skill.proof && (
-                    <div class="mt-auto pt-5">
-                      <p class="text-[13px] text-fg-4 mb-2">{text.proof}</p>
-                      <div class="flex flex-wrap gap-1.5">
-                        {skill.proof.map((item) => (
-                          <span class="text-[13px] font-[510] text-fg-2 bg-fill px-2.5 py-1 rounded-full leading-[1.4]">
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+        <div class="divide-y divide-line border-b border-line">
+          {pillars.map((pillar, i) => (
+            <div class="py-7 first:pt-1 grid grid-cols-1 md:grid-cols-12 gap-y-3 md:gap-x-6 scroll-fade-in">
+              <div class="md:col-span-4 flex items-baseline gap-3">
+                <span class="font-mono text-[13px] text-fg-4 flex-shrink-0">{pad(i + 1)}</span>
+                <h3 class="text-[19px] md:text-[20px] font-[600] text-fg tracking-[-0.015em] leading-[1.35]">
+                  {pillar.title}
+                </h3>
+              </div>
+              <div class="md:col-span-8">
+                <p class="text-[15px] md:text-[16px] text-fg-3 leading-[1.7]">{pillar.summary}</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {pillar.tags.map((tag) => (
+                    <span class="text-[13px] font-[510] text-fg-2 bg-fill px-2.5 py-1 rounded-full leading-[1.4]">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
     </div>
