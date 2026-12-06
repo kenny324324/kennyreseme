@@ -51,7 +51,7 @@ const cell = 'surface-card';
       <!-- A. 自我介紹 (1–8 欄) -->
       <div class:list={[cell, 'col-span-12 lg:col-span-8 p-6 md:p-10 flex flex-col']}>
         <p class="text-[14px] font-[590] text-primary mb-4">{hero.eyebrow}</p>
-        <h1 class="text-[44px] min-[400px]:text-[52px] md:text-[64px] lg:text-[72px] font-[600] text-fg leading-[1.02]">
+        <h1 class="text-[44px] min-[400px]:text-[52px] md:text-[64px] lg:text-[72px] font-normal text-fg leading-[1.05]">
           {names.map((name, i) => (
             <Fragment>
               {i > 0 && <br class="md:hidden" />}
@@ -59,7 +59,7 @@ const cell = 'surface-card';
             </Fragment>
           ))}
         </h1>
-        <h2 class="mt-4 text-[19px] md:text-[22px] font-[600] text-fg leading-[1.35] tracking-[-0.01em]">
+        <h2 class="mt-4 font-sans text-[19px] md:text-[22px] font-medium text-fg leading-[1.35] tracking-[-0.01em]">
           {role}{stack && <span class="text-fg-3 font-[500]">{lang === 'en' ? ' · ' : '｜'}{stack}</span>}
         </h2>
         <p class="mt-5 text-[16px] md:text-[17px] leading-[1.8] text-fg-3 max-w-[40em]" set:html={heroDescription} />
@@ -107,7 +107,7 @@ const cell = 'surface-card';
           <div class="mt-5 flex items-center gap-3.5">
             <img src={featured.coverImage} alt="" class="w-14 h-14 rounded-[14px] object-cover flex-shrink-0 border border-primary/20" />
             <div class="min-w-0">
-              <h3 class="text-[22px] font-[600] text-fg leading-[1.2] tracking-[-0.02em] truncate">{featured.title}</h3>
+              <h3 class="text-[22px] font-normal text-fg leading-[1.2] tracking-[-0.02em] truncate">{featured.title}</h3>
               <p class="mt-1 text-[13px] text-fg-3 leading-[1.35] truncate">{hero.featuredTagline}</p>
             </div>
           </div>

@@ -2,8 +2,47 @@
 
 /* ===== Custom Fonts ===== */
 
-/* Goeist Sans / Mono — Latin & digits (variable, wght 100–900, SIL OFL).
-   Rounded take on Geist by Shadcn Labs. CJK falls through to PingFang TC. */
+/* Brand Fonts — Sentient (Display/Wordmark, default Regular 400) &
+   Satoshi (UI/Body, default Medium 500). ITF Free Font License v2.0.
+   CJK falls back to browser/OS-adaptive system UI fonts. */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/brand/Satoshi-Variable.woff2') format('woff2'),
+       url('/fonts/brand/Satoshi-Variable.woff') format('woff');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/brand/Satoshi-VariableItalic.woff2') format('woff2'),
+       url('/fonts/brand/Satoshi-VariableItalic.woff') format('woff');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sentient';
+  src: url('/fonts/brand/Sentient-Variable.woff2') format('woff2'),
+       url('/fonts/brand/Sentient-Variable.woff') format('woff');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sentient';
+  src: url('/fonts/brand/Sentient-VariableItalic.woff2') format('woff2'),
+       url('/fonts/brand/Sentient-VariableItalic.woff') format('woff');
+  font-weight: 200 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Goeist Sans / Mono — preserved (files kept in /public/fonts/goeist/);
+   Goeist Mono remains active for monospace indices/labels. */
 @font-face {
   font-family: 'Goeist';
   src: url('/fonts/goeist/Goeist-Variable.woff2') format('woff2');
@@ -20,38 +59,8 @@
   font-display: swap;
 }
 
-/* PingFang TC - 中文 body (字重加一級) */
-@font-face {
-  font-family: 'PingFang TC';
-  src: url('/fonts/PingFangTC-Medium.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PingFang TC';
-  src: url('/fonts/PingFangTC-Semibold.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PingFang TC';
-  src: url('/fonts/PingFangTC-Semibold.otf') format('opentype');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PingFang TC';
-  src: url('/fonts/PingFangTC-Semibold.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* PingFang TC self-hosted @font-face disabled for Apple EULA compliance;
+   CJK now uses browser/OS-adaptive system fonts via --font-system-cjk. */
 
 /* ===================================================================
    Color System
@@ -154,26 +163,37 @@ html[data-theme='dark'] {
 }
 
 @theme {
-  /* Typography — one sans family for headings and body
-     Latin/digits: Goeist (sans), Goeist Mono (mono)
-     Chinese: PingFang TC / Noto Sans TC via fallback chain */
-  --font-family-sans: 'Goeist', 'PingFang TC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-family-body: 'Goeist', 'PingFang TC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-family-display: 'Goeist', 'PingFang TC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-family-mono: 'Goeist Mono', 'PingFang TC', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Typography — Kennicraft brand pairing:
+     Display / Wordmark : Sentient (default Regular 400)
+     UI / Nav / Body    : Satoshi  (default Medium 500)
+     Mono               : Goeist Mono (preserved)
+     CJK                : Browser/OS-adaptive system UI fallback */
+  --font-system-cjk: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif;
+  --font-family-sans: 'Satoshi', var(--font-system-cjk);
+  --font-family-body: 'Satoshi', var(--font-system-cjk);
+  --font-family-display: 'Sentient', var(--font-system-cjk);
+  --font-family-mono: 'Goeist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Tailwind font utility: `font-mono` → Goeist Mono (Swiss labels, indices) */
-  --font-mono: 'Goeist Mono', 'PingFang TC', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Tailwind font utilities */
+  --font-sans: 'Satoshi', var(--font-system-cjk);
+  --font-serif: 'Sentient', var(--font-system-cjk);
+  --font-mono: 'Goeist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Brand default weights */
+  --font-weight-display: 400;
+  --font-weight-sans: 500;
 }
 
 /* Base Styles */
 html {
   scroll-behavior: smooth;
   background-color: var(--c-bg);
+  font-synthesis: none;
 }
 
 body {
   font-family: var(--font-family-body);
+  font-weight: var(--font-weight-sans); /* Satoshi Medium (500) */
   font-size: 1rem; /* 16px base */
   color: var(--c-fg);
   background-color: var(--c-bg);
@@ -223,17 +243,15 @@ body {
   }
 }
 
-/* Headings — Goeist SemiBold. A grotesk needs slightly negative tracking
-   as size grows; the .tracking-display-* utilities below tighten further
-   for the largest sizes.
+/* Headings — Sentient Regular (400).
    Kept in @layer base on purpose: unlayered element rules beat every
    Tailwind utility, which silently disabled leading-*, tracking-*,
    font-mono and group-hover:text-* on all headings. */
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-family-display);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: var(--font-weight-display);
+    letter-spacing: -0.015em;
     line-height: 1.15;
     color: var(--c-fg);
   }
@@ -247,10 +265,10 @@ body {
 /* Tabular figures so stat numbers don't jitter */
 .stat-number { font-variant-numeric: tabular-nums; }
 
-/* Legacy class name kept for the navbar logo; now resolves to the sans display face */
+/* Brand wordmark / display serif — Sentient Regular (400) */
 .font-serif {
   font-family: var(--font-family-display);
-  font-weight: 600;
+  font-weight: var(--font-weight-display);
 }
 
 /* Display-size adjustments (tighter for larger) */
