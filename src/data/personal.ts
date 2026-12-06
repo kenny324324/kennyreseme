@@ -10,7 +10,7 @@ export const personalInfo: PersonalInfo = {
     zh: 'Mobile App 工程師｜iOS（SwiftUI）與跨平台開發',
     en: 'Mobile App Engineer | iOS (SwiftUI) & Cross-Platform'
   },
-  email: 'kenny4work324@gmail.com',
+  email: 'hi@kennicraft.com',
   github: 'https://github.com/kenny324324',
   resumeUrl: '/resume.pdf'
 };
