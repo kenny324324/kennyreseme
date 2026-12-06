@@ -27,7 +27,7 @@
   font-family: 'Sentient';
   src: url('/fonts/brand/Sentient-Regular.woff2') format('woff2'),
        url('/fonts/brand/Sentient-Regular.woff') format('woff');
-  font-weight: 400 600;
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -36,7 +36,7 @@
   font-family: 'Sentient';
   src: url('/fonts/brand/Sentient-Italic.woff2') format('woff2'),
        url('/fonts/brand/Sentient-Italic.woff') format('woff');
-  font-weight: 400 600;
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
@@ -45,7 +45,7 @@
   font-family: 'Sentient';
   src: url('/fonts/brand/Sentient-Bold.woff2') format('woff2'),
        url('/fonts/brand/Sentient-Bold.woff') format('woff');
-  font-weight: 700 900;
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -54,7 +54,7 @@
   font-family: 'Sentient';
   src: url('/fonts/brand/Sentient-BoldItalic.woff2') format('woff2'),
        url('/fonts/brand/Sentient-BoldItalic.woff') format('woff');
-  font-weight: 700 900;
+  font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
@@ -182,24 +182,26 @@ html[data-theme='dark'] {
 
 @theme {
   /* Typography — Kennicraft brand pairing:
-     Display / Wordmark : Sentient (locked Regular 400 across 400–600 so CJK headings render Semibold 600)
-     UI / Nav / Body    : Satoshi  (default Medium 500)
-     Mono               : Goeist Mono (preserved)
-     CJK                : Pure OS/browser-adaptive system UI fallback (no Microsoft JhengHei Mac hijack) */
+     Bilingual headings : Satoshi Bold (700) + pure OS-adaptive system CJK (never mix serif inline with CJK)
+     UI / Nav / Body    : Satoshi Medium (500) + pure OS-adaptive system CJK
+     Pure-English brand : Sentient Regular (400) for standalone wordmark (.font-serif)
+     Mono               : Goeist Mono (preserved) */
   --font-system-cjk: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-family-sans: 'Satoshi', var(--font-system-cjk);
   --font-family-body: 'Satoshi', var(--font-system-cjk);
-  --font-family-display: 'Sentient', var(--font-system-cjk);
+  --font-family-display: 'Satoshi', var(--font-system-cjk);
+  --font-family-brand: 'Sentient', ui-serif, Georgia, serif;
   --font-family-mono: 'Goeist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Tailwind font utilities */
   --font-sans: 'Satoshi', var(--font-system-cjk);
-  --font-serif: 'Sentient', var(--font-system-cjk);
+  --font-serif: 'Sentient', ui-serif, Georgia, serif;
   --font-mono: 'Goeist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Brand default weights */
-  --font-weight-display: 600; /* Sentient locked to Regular 400; CJK renders Semibold 600 */
+  --font-weight-display: 700; /* Satoshi Bold 700 + CJK Semibold/Bold */
   --font-weight-sans: 500;    /* Satoshi Medium 500 + CJK Medium 500 */
+  --font-weight-brand: 400;   /* Sentient Regular 400 (pure-English wordmark only) */
 }
 
 /* Base Styles */
@@ -261,7 +263,7 @@ body {
   }
 }
 
-/* Headings — Sentient Regular (400).
+/* Headings — Satoshi Bold (700) + system CJK.
    Kept in @layer base on purpose: unlayered element rules beat every
    Tailwind utility, which silently disabled leading-*, tracking-*,
    font-mono and group-hover:text-* on all headings. */
@@ -269,7 +271,7 @@ body {
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-family-display);
     font-weight: var(--font-weight-display);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     line-height: 1.15;
     color: var(--c-fg);
   }
@@ -283,10 +285,10 @@ body {
 /* Tabular figures so stat numbers don't jitter */
 .stat-number { font-variant-numeric: tabular-nums; }
 
-/* Brand wordmark / display serif — Sentient Regular (400) */
+/* Pure-English brand wordmark (navbar logo "Kenny Yu") — Sentient Regular (400) */
 .font-serif {
-  font-family: var(--font-family-display);
-  font-weight: var(--font-weight-display);
+  font-family: var(--font-family-brand);
+  font-weight: var(--font-weight-brand);
 }
 
 /* Display-size adjustments (tighter for larger) */
