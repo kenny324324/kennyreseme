@@ -101,12 +101,19 @@
   --c-line: #e4e4df;            /* default border / divider */
   --c-line-strong: #cfcfc9;     /* hover border / ring */
 
-  /* 主色 Primary — 丹寧藍 Denim (Color Hunt #efece3 8fabd4 4a70a9 000000)
-     Interactive & structural: links, active nav, eyebrows, rules */
-  --c-primary: #4a70a9;         /* 4.7:1 on bg */
-  --c-primary-strong: #35598f;  /* text on primary-tint */
+  /* 保留原主色 — 丹寧藍 Denim (Color Hunt #efece3 8fabd4 4a70a9 000000)
+  --c-primary: #4a70a9;         4.7:1 on bg
+  --c-primary-strong: #35598f;  text on primary-tint
   --c-primary-tint: #e8eef6;
   --c-on-primary: #ffffff;
+  */
+
+  /* 主色 Primary — 深焙摩卡 + 霧冰藍字（呼應 Logo）
+     Interactive & structural: links, active nav, eyebrows, rules */
+  --c-primary: #594236;
+  --c-primary-strong: #594236;
+  --c-primary-tint: #efebe8;
+  --c-on-primary: #ccdde2;
 
   /* 輔助色 Secondary — 杏橘 Apricot Orange (#e37434, tint #ffe8db)
      Emphasis only: highlight marks. Not for small text — use -strong */
@@ -135,11 +142,18 @@ html[data-theme='dark'] {
   --c-line: #2a2a29;
   --c-line-strong: #3a3a38;
 
-  /* 主色 Primary */
+  /* 保留原深色主色 — 丹寧藍 Denim
   --c-primary: #8fabd4;
   --c-primary-strong: #b3c7e4;
   --c-primary-tint: rgba(143, 171, 212, 0.14);
   --c-on-primary: #171717;
+  */
+
+  /* 主色 Primary — 霧冰藍主色 + 霧鋼藍透明底 */
+  --c-primary: #ccdde2;
+  --c-primary-strong: #ccdde2;
+  --c-primary-tint: #93a3bc24;
+  --c-on-primary: #594236;
 
   /* 輔助色 Secondary */
   --c-secondary: #f0955e;
