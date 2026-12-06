@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { lang = 'zh-TW' } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const hero = ui[lang].hero;
 const localizedTitle = personalInfo.title[lang === 'en' ? 'en' : 'zh'];
 const [role, stack] = localizedTitle.split(/\s*[｜|]\s*/);

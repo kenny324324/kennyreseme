@@ -38,7 +38,7 @@ export const experiences: Experience[] = [
   },
   {
     title: '獨立 App 產品開發與長期維護',
-    company: '個人上架產品（Kenny Studio）',
+    company: '個人上架產品（Kennicraft）',
     duration: '2024 – 持續維護中',
     description: '從自己生活裡的不便出發，獨立包辦設計、開發、上架與跨年度更新，根據真實用戶回饋持續改善產品體驗。',
     achievements: [
@@ -80,7 +80,7 @@ const experiencesEn: Experience[] = [
   },
   {
     title: 'Independent Mobile Product Development & Maintenance',
-    company: 'Self-Published Apps (Kenny Studio)',
+    company: 'Self-Published Apps (Kennicraft)',
     duration: '2024 – Ongoing',
     description: 'Turn everyday friction into independently designed, shipped, and long-term maintained App Store tools refined continuously through user feedback.',
     achievements: [

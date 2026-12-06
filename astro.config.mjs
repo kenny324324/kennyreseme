@@ -6,8 +6,8 @@ import AstroPWA from '@vite-pwa/astro';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://kenny324324.github.io',
-  base: '/kennyreseme',
+  site: 'https://cv.kennicraft.com',
+  base: '/',
   vite: {
     plugins: [tailwindcss()]
   },
@@ -15,14 +15,14 @@ export default defineConfig({
     react(),
     AstroPWA({
       registerType: 'autoUpdate',
-      base: '/kennyreseme/',
-      scope: '/kennyreseme/',
+      base: '/',
+      scope: '/',
       manifest: {
         name: 'KennyCV',
         short_name: 'KennyCV',
         description: '余亮廷 Kenny Yu — Mobile App 工程師作品集，聚焦 Flutter、iOS/SwiftUI、App 上架與產品協作',
-        start_url: '/kennyreseme/',
-        scope: '/kennyreseme/',
+        start_url: '/',
+        scope: '/',
         display: 'standalone',
         orientation: 'portrait',
         theme_color: '#f8f8f6',
@@ -37,7 +37,7 @@ export default defineConfig({
       workbox: {
         // Precache only small shell assets; large project images are cached on demand.
         globPatterns: ['**/*.{js,css,html,woff2}'],
-        navigateFallback: '/kennyreseme/',
+        navigateFallback: '/',
         runtimeCaching: [
           {
             urlPattern: ({ request }) => request.destination === 'image',

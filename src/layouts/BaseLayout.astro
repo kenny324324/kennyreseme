@@ -11,7 +11,7 @@ interface Props {
 
 const { title, lang = 'zh-TW' } = Astro.props;
 const description = Astro.props.description ?? ui[lang].siteDescription;
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!DOCTYPE html>

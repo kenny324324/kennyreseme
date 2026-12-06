@@ -57,7 +57,7 @@ export interface ProjectDetail {
   metrics?: ProjectMetric[];
 }
 
-const base = '/kennyreseme';
+const base = '';
 
 // 專案基本資訊（不從 txt 載入的部分）
 interface ProjectMeta {

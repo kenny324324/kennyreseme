@@ -23,7 +23,7 @@ export interface ProjectMetric {
   liveKey?: 'pickupUsers' | 'pickupPackages';
 }
 
-const base = '/kennyreseme';
+const base = '';
 
 export const appProjects: Project[] = [
   {

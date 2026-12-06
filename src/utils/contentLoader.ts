@@ -91,7 +91,7 @@ export function parseHighlights(projectFolder: string, lang: Language = 'zh-TW')
     // 檢查是否有對應的影片或圖片
     if (videoFiles[index + 1]) {
       const filename = videoFiles[index + 1];
-      highlight.media = `/kennyreseme/documents/projects/${projectFolder}/Media/${filename}`;
+      highlight.media = `/documents/projects/${projectFolder}/Media/${filename}`;
       const isImage = /\.(png|jpe?g|webp|svg|gif)$/i.test(filename);
       highlight.mediaType = isImage ? 'image' : 'video';
     }
@@ -231,7 +231,7 @@ export function findProjectImage(projectFolder: string, baseName: string): strin
     const filename = `${baseName}${ext}`;
     const filePath = path.join(PROJECTS_DIR, projectFolder, filename);
     if (fs.existsSync(filePath)) {
-      return `/kennyreseme/documents/projects/${projectFolder}/${filename}`;
+      return `/documents/projects/${projectFolder}/${filename}`;
     }
   }
   return undefined;

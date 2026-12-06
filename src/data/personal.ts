@@ -12,7 +12,7 @@ export const personalInfo: PersonalInfo = {
   },
   email: 'kenny4work324@gmail.com',
   github: 'https://github.com/kenny324324',
-  resumeUrl: '/kennyreseme/resume.pdf'
+  resumeUrl: '/resume.pdf'
 };
 
 export const stats = {

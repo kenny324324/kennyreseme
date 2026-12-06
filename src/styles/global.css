@@ -6,7 +6,7 @@
    Rounded take on Geist by Shadcn Labs. CJK falls through to PingFang TC. */
 @font-face {
   font-family: 'Goeist';
-  src: url('/kennyreseme/fonts/goeist/Goeist-Variable.woff2') format('woff2');
+  src: url('/fonts/goeist/Goeist-Variable.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -14,7 +14,7 @@
 
 @font-face {
   font-family: 'Goeist Mono';
-  src: url('/kennyreseme/fonts/goeist/GoeistMono-Variable.woff2') format('woff2');
+  src: url('/fonts/goeist/GoeistMono-Variable.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -23,7 +23,7 @@
 /* PingFang TC - 中文 body (字重加一級) */
 @font-face {
   font-family: 'PingFang TC';
-  src: url('/kennyreseme/fonts/PingFangTC-Medium.otf') format('opentype');
+  src: url('/fonts/PingFangTC-Medium.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -31,7 +31,7 @@
 
 @font-face {
   font-family: 'PingFang TC';
-  src: url('/kennyreseme/fonts/PingFangTC-Semibold.otf') format('opentype');
+  src: url('/fonts/PingFangTC-Semibold.otf') format('opentype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -39,7 +39,7 @@
 
 @font-face {
   font-family: 'PingFang TC';
-  src: url('/kennyreseme/fonts/PingFangTC-Semibold.otf') format('opentype');
+  src: url('/fonts/PingFangTC-Semibold.otf') format('opentype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -47,7 +47,7 @@
 
 @font-face {
   font-family: 'PingFang TC';
-  src: url('/kennyreseme/fonts/PingFangTC-Semibold.otf') format('opentype');
+  src: url('/fonts/PingFangTC-Semibold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
