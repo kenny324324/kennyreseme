@@ -108,12 +108,12 @@
   --c-on-primary: #ffffff;
   */
 
-  /* 主色 Primary — 深焙摩卡 + 霧冰藍字（呼應 Logo）
+  /* 主色 Primary — 深焙摩卡（按鈕／色塊配純白中性字，避免雙色相相疊）
      Interactive & structural: links, active nav, eyebrows, rules */
   --c-primary: #594236;
   --c-primary-strong: #594236;
   --c-primary-tint: #efebe8;
-  --c-on-primary: #ccdde2;
+  --c-on-primary: #ffffff;
 
   /* 輔助色 Secondary — 杏橘 Apricot Orange (#e37434, tint #ffe8db)
      Emphasis only: highlight marks. Not for small text — use -strong */
@@ -149,11 +149,11 @@ html[data-theme='dark'] {
   --c-on-primary: #171717;
   */
 
-  /* 主色 Primary — 霧冰藍主色 + 霧鋼藍透明底 */
+  /* 主色 Primary — 霧冰藍主色 + 霧鋼藍透明底（色塊配純中性深墨黑字） */
   --c-primary: #ccdde2;
   --c-primary-strong: #ccdde2;
   --c-primary-tint: #93a3bc24;
-  --c-on-primary: #594236;
+  --c-on-primary: #171717;
 
   /* 輔助色 Secondary */
   --c-secondary: #f0955e;
